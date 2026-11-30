@@ -18,7 +18,7 @@ The theme is available for the following applications:
 | lazygit     | [lazygit](themes/lazygit.md)   |
 | lazydocker  | [lazydocker](themes/lazydocker.md) |
 | md-tui      | [md-tui](themes/md-tui.md)     |
-| MkDocs      | [MkDocs](themes/mkdocs.md)     |
+| MkDocs      | [MkDocs](themes/mkdocs.md) (deprecated) |
 | Neovim      | [Neovim](themes/neovim.md)     |
 | Noctalia    | [Noctalia](themes/noctalia.md) |
 | OpenCode    | [OpenCode](themes/opencode.md) |
@@ -27,6 +27,7 @@ The theme is available for the following applications:
 | VS Code     | [VS Code](themes/vscode.md)    |
 | Yazi        | [Yazi](themes/yazi.md)         |
 | Zed         | [Zed](themes/zed.md)           |
+| Zensical    | [Zensical](themes/zensical.md) |
 
 Every application has its own installation page. Each page explains how to
 install the theme with Nix, how to install it by hand, and how to select it

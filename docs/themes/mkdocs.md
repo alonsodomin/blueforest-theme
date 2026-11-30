@@ -1,5 +1,10 @@
 # BlueForest theme for MkDocs
 
+**Deprecated:** this theme is kept for compatibility and will be removed in a
+later version. Use the [Zensical theme](zensical.md) instead. The options of
+the module, `blueforest-theme.mkdocs.*`, are deprecated too: they still work,
+but they warn and point at `blueforest-theme.zensical.*`.
+
 The theme is a stylesheet for [MkDocs](https://www.mkdocs.org/), with
 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). The name
 of the file is `blueforest.css`.
@@ -84,6 +89,9 @@ perSystem = { ... }: {
 | `blueforest-theme.mkdocs.enable` | `true` | Whether to install the stylesheet in the sources of the site |
 | `blueforest-theme.mkdocs.docsDir` | `"docs"` | The directory of the sources of the site, relative to the root of the project |
 | `blueforest-theme.mkdocs.path` | `"assets/stylesheets/blueforest.css"` | The path of the stylesheet inside the sources of the site |
+
+The three options are deprecated: they still work, but they warn and point at
+the `blueforest-theme.zensical.*` options.
 
 The hook that installs the stylesheet is appended to the hook of the consumer,
 so a project that needs to prepare the sources of the site keeps working:

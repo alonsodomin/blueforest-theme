@@ -9,7 +9,7 @@ the root flake.
 ├── flake.nix                 # the root flake, which composes the applications
 ├── flake.lock
 ├── cog.toml                  # the configuration of CoCoGitto
-├── mkdocs.yml                # the documentation site
+├── zensical.toml             # the documentation site
 ├── docs/                     # the documentation sources
 ├── modules/
 │   ├── bat/                  # the simplest application: a package and checks
@@ -20,7 +20,7 @@ the root flake.
 │   ├── lazygit/
 │   ├── lazydocker/
 │   ├── md-tui/
-│   ├── mkdocs/
+│   ├── mkdocs/               # deprecated: kept for compatibility
 │   ├── neovim/
 │   ├── noctalia/
 │   ├── opencode/
@@ -28,7 +28,8 @@ the root flake.
 │   ├── starship/
 │   ├── vscode/
 │   ├── yazi/
-│   └── zed/
+│   ├── zed/
+│   └── zensical/
 ├── tests/                    # checks of the root flake
 ├── tools/                    # the release, changelog and documentation helpers
 └── workflows/                # the definitions of the GitHub Actions workflows
@@ -63,7 +64,8 @@ compare the packaged copies against them:
 - `modules/eza/themes/blueforest.yml`
 - `modules/yazi/themes/blueforest.yazi/flavor.toml`
 - `modules/kitty/themes/blueforest.conf`
-- `modules/mkdocs/themes/blueforest.css`
+- `modules/mkdocs/themes/blueforest.css`, deprecated
+- `modules/zensical/themes/blueforest.css`
 - `modules/claude-code/themes/blueforest.json`
 - `modules/lazygit/themes/blueforest.json`
 - `modules/lazydocker/themes/blueforest.json` and
@@ -230,6 +232,6 @@ The packaging of the assets of the release lives in `workflows/assets.nix`, and
 not in the workflow that uses it, so that the checks of the repository can
 package the applications as well, and look at what they produce.
 
-The documentation site is generated from `mkdocs.yml` and `docs/`, but its
-sources are hand-written. `mkdocs.yml` lives at the repository root, and the
+The documentation site is generated from `zensical.toml` and `docs/`, but its
+sources are hand-written. `zensical.toml` lives at the repository root, and the
 Markdown files live under `docs/`.

@@ -18,6 +18,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zensical-flake = {
+      url = "github:applicative-systems/zensical-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     devshell = {
       url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,11 +63,28 @@
         config,
         lib,
         inputs,
+        self,
         flake-parts-lib,
         ...
       }:
       let
         inherit (flake-parts-lib) importApply;
+
+        # The version of the packages of the applications. The root flake
+        # computes it once, for the overlay of the MkDocs theme, whose module
+        # is published but not imported.
+        version =
+          if self ? shortRev then
+            "0.0.0+${self.shortRev}"
+          else if self ? dirtyShortRev then
+            "0.0.0+${lib.removeSuffix "-dirty" self.dirtyShortRev}.dirty"
+          else
+            "0.0.0";
+
+        # The overlay of the MkDocs theme. The root flake publishes it, but it
+        # does not import the module of the application, which imports
+        # `mkdocs-flake` and declares the options of the documentation.
+        mkdocsOverlay = import ./modules/mkdocs/nix/overlay.nix { inherit version; };
 
         # The module of every application of the repository.
         #
@@ -114,6 +136,9 @@
         };
         mkdocsModule = (importApply ./modules/mkdocs/flake-module.nix { appInputs = inputs; }) // {
           key = "blueforest:mkdocs";
+        };
+        zensicalModule = (importApply ./modules/zensical/flake-module.nix { appInputs = inputs; }) // {
+          key = "blueforest:zensical";
         };
         claude-codeModule =
           (importApply ./modules/claude-code/flake-module.nix { appInputs = inputs; })
@@ -167,7 +192,7 @@
           zedModule
           yaziModule
           kittyModule
-          mkdocsModule
+          zensicalModule
           claude-codeModule
           btopModule
           lazygitModule
@@ -186,26 +211,37 @@
           # The workflows of the repository, defined in Nix.
           actions-nix.workflows = import ./workflows { inherit lib; };
 
-          # The overlays of every application, applied like nixpkgs
-          # applies them.
-          overlays.default = lib.composeManyExtensions [
-            config.flake.overlays.vscode
-            config.flake.overlays.starship
-            config.flake.overlays.opencode
-            config.flake.overlays.sbt
-            config.flake.overlays.neovim
-            config.flake.overlays.eza
-            config.flake.overlays.zed
-            config.flake.overlays.yazi
-            config.flake.overlays.kitty
-            config.flake.overlays.mkdocs
-            config.flake.overlays.claude-code
-            config.flake.overlays.btop
-            config.flake.overlays.lazygit
-            config.flake.overlays.lazydocker
-            config.flake.overlays.md-tui
-            config.flake.overlays.noctalia
-          ];
+          overlays = {
+            # The module of the MkDocs theme is published, but it is not
+            # imported: it imports `mkdocs-flake`, which declares the options
+            # of the documentation, and the root flake takes them from
+            # `zensical-flake` instead. The overlay is defined here so that
+            # the aggregate keeps the package for the consumers that take it
+            # from the root flake.
+            mkdocs = mkdocsOverlay;
+
+            # The overlays of every application, applied like nixpkgs
+            # applies them.
+            default = lib.composeManyExtensions [
+              config.flake.overlays.vscode
+              config.flake.overlays.starship
+              config.flake.overlays.opencode
+              config.flake.overlays.sbt
+              config.flake.overlays.neovim
+              config.flake.overlays.eza
+              config.flake.overlays.zed
+              config.flake.overlays.yazi
+              config.flake.overlays.kitty
+              config.flake.overlays.mkdocs
+              config.flake.overlays.zensical
+              config.flake.overlays.claude-code
+              config.flake.overlays.btop
+              config.flake.overlays.lazygit
+              config.flake.overlays.lazydocker
+              config.flake.overlays.md-tui
+              config.flake.overlays.noctalia
+            ];
+          };
 
           flakeModules = {
             bat = batModule;
@@ -219,6 +255,7 @@
             yazi = yaziModule;
             kitty = kittyModule;
             mkdocs = mkdocsModule;
+            zensical = zensicalModule;
             claude-code = claude-codeModule;
             btop = btopModule;
             lazygit = lazygitModule;
@@ -244,11 +281,13 @@
                 md-tuiModule
                 noctaliaModule
 
-                # The module of MkDocs is not here. It imports the module of
-                # mkdocs-flake, which declares its arguments, and a module
-                # that declares arguments can only be imported once per
-                # flake. A consumer that wants the theme of MkDocs imports
-                # `flakeModules.mkdocs`, which is the only way to get it.
+                # The modules of MkDocs and of Zensical are not here. They
+                # import the module of mkdocs-flake and of zensical-flake,
+                # which declare their arguments, and a module that declares
+                # arguments can only be imported once per flake. A consumer
+                # that wants one of those themes imports `flakeModules.mkdocs`
+                # or `flakeModules.zensical`, which are the only way to get
+                # them.
               ];
             };
           };
@@ -305,9 +344,8 @@
           {
             # The development shell of the repository, declared in TOML.
             #
-            # The mkdocs of the documentation module is the one that carries
-            # the theme of Material for MkDocs, which the site of the
-            # repository uses; the plain one of nixpkgs cannot build it.
+            # The zensical of the documentation module is the one that carries
+            # the theme of Material, which the site of the repository uses.
             devshells.default =
               let
                 devshell = inputs.devshell.lib.importTOML ./devshell.toml { inherit lib; };
@@ -317,13 +355,20 @@
                 config = devshell.config // {
                   devshell = devshell.config.devshell // {
                     packages = devshell.config.devshell.packages ++ [
-                      config.documentation.mkdocs-package
+                      config.documentation.package
                       release
                       changelog
                     ];
                   };
                 };
               };
+
+            # The MkDocs theme is kept for compatibility, but its module is
+            # not imported: it imports `mkdocs-flake`, which declares the
+            # options of the documentation, and the root flake takes them from
+            # `zensical-flake` instead. The package is published here so that
+            # the consumers that take it from the root flake keep it.
+            packages.blueforest-mkdocs-theme = (mkdocsOverlay pkgs pkgs).blueforest-mkdocs-theme;
 
             # The helper that releases the repository, and the one that shows
             # the changelog of the unreleased changes. They are the same
@@ -349,9 +394,10 @@
             treefmt.imports = [ ./treefmt.nix ];
 
             # The documentation site. Its sources are the Markdown files in
-            # `docs/`, and its configuration is the `mkdocs.yml` at the root.
+            # `docs/`, and its configuration is the `zensical.toml` at the
+            # root.
             documentation = {
-              mkdocs-root = ./.;
+              root = ./.;
               strict = true;
             };
 
@@ -395,6 +441,7 @@
                   "blueforest-yazi-theme"
                   "blueforest-kitty-theme"
                   "blueforest-mkdocs-theme"
+                  "blueforest-zensical-theme"
                   "blueforest-claude-code-theme"
                   "blueforest-btop-theme"
                   "blueforest-lazygit-theme"
@@ -488,6 +535,7 @@
                 neovim = ./modules/neovim/themes/blueforest-light.lua;
                 yazi = ./modules/yazi/themes/blueforest-light.yazi/flavor.toml;
                 mkdocs = ./modules/mkdocs/themes/blueforest.css;
+                zensical = ./modules/zensical/themes/blueforest.css;
                 zed = "${(top.config.flake.overlays.zed pkgs pkgs).blueforest-zed-theme}/themes/blueforest.json";
                 kitty = ./modules/kitty/themes/blueforest-light.conf;
                 starship = ./modules/starship/themes/palettes/blueforest-light.toml;

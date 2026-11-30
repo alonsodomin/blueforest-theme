@@ -5,13 +5,11 @@
 #
 #   docs.sh generate   generates the site under the data directory of the
 #                      project
-#   docs.sh serve      generates the site and serves it locally
-#   docs.sh watch      generates the site, serves it locally, and generates it
-#                      again whenever a source of the documentation changes
+#   docs.sh docs       renders the site with Zensical and serves it locally,
+#                      rendering it again whenever a source changes
 #
-# The site is generated with the mkdocs of the documentation flake, which
-# carries the theme of Material for MkDocs that the site of the repository
-# uses.
+# The site is generated with the zensical of the documentation module, which
+# carries the theme of Material that the site of the repository uses.
 
 set -euo pipefail
 
@@ -36,13 +34,12 @@ require() {
 }
 
 usage() {
-	printf 'Usage: %s {generate|serve|watch}\n\n' "$(basename "$0")"
+	printf 'Usage: %s {generate|docs}\n\n' "$(basename "$0")"
 	printf '  generate   generate the site under %s\n' "$site_dir"
-	printf '  serve      generate the site and serve it locally\n'
-	printf '  watch      serve the site locally and generate it again on every change\n'
+	printf '  docs       render the site and serve it locally, watching for changes\n'
 }
 
-require mkdocs
+require zensical
 
 case "${1:-}" in
 -h | --help)
@@ -51,15 +48,16 @@ case "${1:-}" in
 	;;
 generate)
 	shift
-	exec mkdocs build --strict --site-dir "$site_dir" "$@"
+	# Zensical writes the site and its cache next to the configuration, so the
+	# site is built in the working tree and moved to the data directory.
+	zensical build --strict "$@"
+	rm -rf "$site_dir"
+	mkdir -p "$data_dir"
+	mv site "$site_dir"
 	;;
-serve)
+docs)
 	shift
-	exec mkdocs serve --strict --no-livereload "$@"
-	;;
-watch)
-	shift
-	exec mkdocs serve --strict "$@"
+	exec zensical serve "$@"
 	;;
 *)
 	usage >&2

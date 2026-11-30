@@ -1,5 +1,8 @@
 # BlueForest theme for MkDocs
 
+**Deprecated:** this theme is kept for compatibility and will be removed in a
+later version. Use the [Zensical theme](../zensical/README.md) instead.
+
 The BlueForest theme for [MkDocs](https://www.mkdocs.org/), with
 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). The theme
 is a stylesheet named `blueforest.css`, and it recolours the code blocks of

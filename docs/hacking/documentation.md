@@ -1,22 +1,21 @@
 # Documentation
 
 The documentation of the repository is a site built with
-[MkDocs](https://www.mkdocs.org/) and
-[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). Its
-sources are the Markdown files under `docs/`, and its configuration is
-`mkdocs.yml` at the root of the repository.
+[Zensical](https://zensical.org/) and
+[Material](https://squidfunk.github.io/mkdocs-material/). Its sources are the
+Markdown files under `docs/`, and its configuration is `zensical.toml` at the
+root of the repository.
 
-The development shell has three commands for it:
+The development shell has two commands for it:
 
 | Command | What it does |
 | --- | --- |
 | `generate-docs` | Generates the site under the data directory of the project |
-| `serve-docs` | Generates the site and serves it locally |
-| `watch-docs` | Serves the site locally and generates it again on every change |
+| `docs` | Renders the site and serves it locally, rendering it again on every change |
 
 ## Generating the site
 
-`generate-docs` runs `mkdocs build` and writes the site under the data
+`generate-docs` runs `zensical build` and writes the site under the data
 directory of the project:
 
 ```bash
@@ -30,31 +29,19 @@ up in a commit.
 
 The site is built in strict mode, like the `documentation` check of the
 repository: a broken link, a page that is missing from the navigation, or a
-warning of MkDocs fails the build.
+warning of Zensical fails the build.
 
 ## Serving the site
 
-`serve-docs` generates the site and serves it locally, so that it can be
-browsed at <http://localhost:8000/>:
+`docs` renders the site and serves it locally, so that it can be browsed at
+<http://localhost:8000/>:
 
 ```bash
-serve-docs
+docs
 ```
 
-The server does not watch the sources: it serves the site it generated when it
-started, and it does not generate it again.
-
-## Watching the sources
-
-`watch-docs` serves the site locally and generates it again whenever a source
-of the documentation changes:
-
-```bash
-watch-docs
-```
-
-It watches the sources of the site and the configuration of MkDocs, it
-generates the site again on every change, and it reloads the browser of the
+It watches the sources of the site and the configuration of Zensical, it
+renders the site again on every change, and it reloads the browser of the
 reader. This is the command to use while writing the documentation.
 
 ## The checks

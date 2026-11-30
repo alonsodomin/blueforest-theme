@@ -39,7 +39,7 @@ in
     ".github/workflows/*"
 
     # The stylesheet of the documentation is a symlink to the stylesheet of
-    # the theme of MkDocs. The formatters would follow it, and the file they
+    # the theme of Zensical. The formatters would follow it, and the file they
     # would write is the one of the theme, which is formatted on its own.
     "docs/assets/stylesheets/blueforest.css"
   ];

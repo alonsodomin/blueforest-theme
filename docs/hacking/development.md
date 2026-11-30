@@ -76,8 +76,8 @@ The names include `version`, `overlay`, `treefmt`, `workflows-validate`,
 `opencode-module`, `sbt-package`, `sbt-module`, `eza-theme`, `eza-render`,
 `eza-module`, `zed-extension`, `zed-theme`, `zed-module`, `zed-colours`,
 `yazi-theme`, `yazi-render`, `yazi-module`, `yazi-tmtheme`, `yazi-asset`,
-`kitty-theme`, `kitty-parse`, `kitty-module`, `mkdocs-theme`, `mkdocs-render`,
-`btop-theme`, `btop-render`, `btop-module`, `lazygit-theme`,
+`kitty-theme`, `kitty-parse`, `kitty-module`, `zensical-theme`,
+`zensical-render`, `btop-theme`, `btop-render`, `btop-module`, `lazygit-theme`,
 `lazygit-render`, `lazygit-module`, `lazygit-colours`, `md-tui-theme`,
 `md-tui-render`, `md-tui-module`, `md-tui-colours`, `noctalia-theme`,
 `noctalia-palette-v2`, `noctalia-render`, `noctalia-module`, `noctalia-colours`,
@@ -152,7 +152,7 @@ code --extensionDevelopmentPath="$PWD/modules/vscode"
 
 ## Documentation
 
-The documentation site is built with MkDocs:
+The documentation site is built with Zensical:
 
 ```bash
 nix build .#documentation
@@ -166,14 +166,13 @@ To work on the documentation with a live reload:
 nix run .#watch-documentation
 ```
 
-The site is configured by `mkdocs.yml` at the repository root, and its sources
-are the Markdown files under `docs/`. The root flake builds the site with
-`--strict`, so broken internal links and pages missing from the navigation fail
-the check.
+The site is configured by `zensical.toml` at the repository root, and its
+sources are the Markdown files under `docs/`. The root flake builds the site
+with `--strict`, so broken internal links and pages missing from the navigation
+fail the check.
 
-The development shell generates and serves the site with `generate-docs`,
-`serve-docs` and `watch-docs`. See [Documentation](documentation.md) for the
-details.
+The development shell generates and serves the site with `generate-docs` and
+`docs`. See [Documentation](documentation.md) for the details.
 
 ### The code blocks of the documentation
 

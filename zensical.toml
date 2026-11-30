@@ -1,0 +1,106 @@
+[project]
+site_name = "BlueForest Theme"
+site_url = "https://alonsodomin.github.io/blueforest-theme/"
+repo_url = "https://github.com/alonsodomin/blueforest-theme"
+repo_name = "alonsodomin/blueforest-theme"
+edit_uri = "edit/master/docs/"
+site_author = "A. Alonso Dominguez"
+copyright = "Copyright &copy; 2019-2026 A. Alonso Dominguez"
+extra_css = [
+  "assets/stylesheets/blueforest.css",
+  "assets/stylesheets/palettes.css",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Themes" = [
+    { "Overview" = "themes/index.md" },
+    { "bat" = "themes/bat.md" },
+    { "btop" = "themes/btop.md" },
+    { "Claude Code" = "themes/claude-code.md" },
+    { "eza" = "themes/eza.md" },
+    { "kitty" = "themes/kitty.md" },
+    { "lazygit" = "themes/lazygit.md" },
+    { "lazydocker" = "themes/lazydocker.md" },
+    { "md-tui" = "themes/md-tui.md" },
+    { "MkDocs" = "themes/mkdocs.md" },
+    { "Neovim" = "themes/neovim.md" },
+    { "Noctalia" = "themes/noctalia.md" },
+    { "OpenCode" = "themes/opencode.md" },
+    { "sbt" = "themes/sbt.md" },
+    { "Starship" = "themes/starship.md" },
+    { "VS Code" = "themes/vscode.md" },
+    { "Yazi" = "themes/yazi.md" },
+    { "Zed" = "themes/zed.md" },
+    { "Zensical" = "themes/zensical.md" },
+  ] },
+  { "Hacking" = [
+    { "Overview" = "hacking/index.md" },
+    { "Repository layout" = "hacking/repository.md" },
+    { "Development" = "hacking/development.md" },
+    { "Documentation" = "hacking/documentation.md" },
+    { "Workflows" = "hacking/workflows.md" },
+    { "Releases" = "hacking/releases.md" },
+    { "Adding an application" = "hacking/adding-an-application.md" },
+  ] },
+  { "Reference" = [
+    { "Outputs" = "reference/outputs.md" },
+    { "Identifiers" = "reference/identifiers.md" },
+  ] },
+  { "License" = "license.md" },
+]
+
+[project.plugins.search]
+
+[project.theme]
+variant = "classic"
+font = false
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+  "search.share",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "blue"
+accent = "blue"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "blue"
+accent = "blue"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to light mode"
+
+[project.validation]
+invalid_link_anchors = true
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+toc.permalink = true

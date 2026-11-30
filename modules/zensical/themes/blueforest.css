@@ -1,0 +1,206 @@
+/*
+ * The BlueForest palette for the code blocks of the documentation site.
+ *
+ * Material for MkDocs paints the tokens of Pygments with the variables below,
+ * so the code blocks keep its markup and only take the colours of the theme.
+ *
+ * There is a set of variables per mode: the dark one for the dark scheme of
+ * Material, and the light one for the light scheme. The rules of the theme are
+ * the same in both of them, and they read the colours from the variables of
+ * the mode they are in. The rest of the site keeps the palette of Material,
+ * which is the one the site is readable with.
+ */
+
+[data-md-color-scheme="slate"] {
+  /* The background and the foreground of the editor of the theme. */
+  --md-code-fg-color: #d0d0d0;
+  --md-code-bg-color: #141f2e;
+  --md-code-bg-color--light: #141f2ee6;
+  --md-code-bg-color--lighter: #141f2e8a;
+
+  /* The line that the reader focused. */
+  --md-code-hl-color: #ffcc33;
+  --md-code-hl-color--light: #ffcc331a;
+
+  /* The groups of tokens, named the way the theme names them. */
+  --md-code-hl-comment-color: #a0ffa0;
+  --md-code-hl-constant-color: #ffcc33;
+  --md-code-hl-function-color: #a2cff5;
+  --md-code-hl-generic-color: #d0d0d0;
+  --md-code-hl-keyword-color: #0099ff;
+  --md-code-hl-name-color: #d0d0d0;
+  --md-code-hl-number-color: #ff8080;
+  --md-code-hl-operator-color: #ffcc33;
+  --md-code-hl-punctuation-color: #e7e7e7;
+  --md-code-hl-special-color: #ffcc33;
+  --md-code-hl-string-color: #80ff80;
+  --md-code-hl-variable-color: #fffab1;
+
+  /* The colours the theme names itself, the ones Material does not have. */
+  --blueforest-class-color: #91ccff;
+  --blueforest-decorator-color: #a2cff5;
+  --blueforest-entity-color: #ffcc33;
+  --blueforest-emphasis-color: #f7ff66;
+  --blueforest-error-color: #ff8080;
+  --blueforest-diff-deleted-color: #dc322f;
+  --blueforest-diff-inserted-color: #219186;
+
+  /* The diff of the theme. */
+  --md-typeset-del-color: #dc322f33;
+  --md-typeset-ins-color: #21918633;
+}
+
+[data-md-color-scheme="default"] {
+  /* The background and the foreground of the editor of the theme. */
+  --md-code-fg-color: #141f2e;
+  --md-code-bg-color: #e8ecf2;
+  --md-code-bg-color--light: #e8ecf2e6;
+  --md-code-bg-color--lighter: #e8ecf28a;
+
+  /* The line that the reader focused. */
+  --md-code-hl-color: #c57633;
+  --md-code-hl-color--light: #c576331a;
+
+  /* The groups of tokens, named the way the theme names them. */
+  --md-code-hl-comment-color: #56697d;
+  --md-code-hl-constant-color: #c57633;
+  --md-code-hl-function-color: #1b7a70;
+  --md-code-hl-generic-color: #141f2e;
+  --md-code-hl-keyword-color: #3a5f8a;
+  --md-code-hl-name-color: #141f2e;
+  --md-code-hl-number-color: #b02a28;
+  --md-code-hl-operator-color: #c57633;
+  --md-code-hl-punctuation-color: #333333;
+  --md-code-hl-special-color: #c57633;
+  --md-code-hl-string-color: #1e5c1e;
+  --md-code-hl-variable-color: #333333;
+
+  /* The colours the theme names itself, the ones Material does not have. */
+  --blueforest-class-color: #219186;
+  --blueforest-decorator-color: #1b7a70;
+  --blueforest-entity-color: #c57633;
+  --blueforest-emphasis-color: #1b2b40;
+  --blueforest-error-color: #b02a28;
+  --blueforest-diff-deleted-color: #b02a28;
+  --blueforest-diff-inserted-color: #1e5c1e;
+
+  /* The diff of the theme. */
+  --md-typeset-del-color: #b02a2833;
+  --md-typeset-ins-color: #1e5c1e33;
+}
+
+/* Keywords, and the constants that are keywords, are bold. */
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt {
+  font-weight: 700;
+}
+
+.highlight .kc {
+  color: var(--md-code-hl-keyword-color);
+}
+
+/* A number is a number, and Material paints no class of its own. */
+.highlight .m {
+  color: var(--md-code-hl-number-color);
+}
+
+/* Comments are italic. */
+.highlight .c,
+.highlight .c1,
+.highlight .ch,
+.highlight .cm,
+.highlight .cp,
+.highlight .cs {
+  font-style: italic;
+}
+
+/* A docstring is a string, and a preprocessor is a keyword. */
+.highlight .sd {
+  color: var(--md-code-hl-string-color);
+}
+
+.highlight .cp {
+  color: var(--md-code-hl-keyword-color);
+  font-weight: 700;
+}
+
+.highlight .sh,
+.highlight .sr,
+.highlight .sx {
+  font-style: italic;
+}
+
+/* Class names, exceptions, namespaces and tags. */
+.highlight .nc {
+  color: var(--blueforest-class-color);
+}
+
+.highlight .nd {
+  color: var(--blueforest-decorator-color);
+}
+
+.highlight .ni {
+  color: var(--blueforest-entity-color);
+}
+
+/* Boolean and other constants that are keywords take the keyword colour. */
+.highlight .no {
+  color: var(--md-code-hl-keyword-color);
+  font-weight: 700;
+}
+
+/* Attribute and symbol names (e.g. Nix attributes) are not strings. */
+.highlight .ss {
+  color: var(--md-code-hl-variable-color);
+}
+
+.highlight .bp {
+  color: var(--md-code-hl-keyword-color);
+  font-weight: 700;
+}
+
+/* The prompt of a console, and the headings of a diff. */
+.highlight .gp,
+.highlight .gh,
+.highlight .gu {
+  color: var(--md-code-hl-keyword-color);
+}
+
+.highlight .gh {
+  font-weight: 700;
+}
+
+/* Strong text, emphasised text, errors, and the traceback of a console. */
+.highlight .gs {
+  color: var(--blueforest-emphasis-color);
+  font-weight: 700;
+}
+
+.highlight .ge {
+  color: var(--blueforest-emphasis-color);
+  font-style: italic;
+}
+
+.highlight .gr,
+.highlight .gt {
+  color: var(--blueforest-error-color);
+}
+
+.highlight .err {
+  color: var(--blueforest-error-color);
+  font-weight: 700;
+}
+
+/* The text of a diff is the colour of the entry of the theme. */
+.highlight .gd {
+  color: var(--blueforest-diff-deleted-color);
+}
+
+.highlight .gi {
+  color: var(--blueforest-diff-inserted-color);
+}

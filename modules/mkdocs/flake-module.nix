@@ -42,13 +42,7 @@ let
   # and it leaves the programs of nixpkgs alone: the theme is a file of its
   # own, so that applying the overlay does not replace the MkDocs of a
   # configuration that does not want the theme.
-  overlay = final: _prev: {
-    blueforest-mkdocs-theme = import ./nix/theme.nix {
-      inherit (final) lib;
-      pkgs = final;
-      inherit version;
-    };
-  };
+  overlay = import ./nix/overlay.nix { inherit version; };
 in
 {
   # The module of mkdocs-flake, which declares the options of the
@@ -64,8 +58,35 @@ in
   ];
 
   perSystem =
-    { config, system, ... }:
+    {
+      config,
+      lib,
+      options,
+      system,
+      ...
+    }:
     let
+      # The file of the module, which is the file of the defaults of its
+      # options. A definition of one of the options that comes from another
+      # file is a consumer that sets it, and the option is deprecated.
+      moduleFile = __curPos.file;
+
+      # The options of the module are deprecated, but they still work: they
+      # warn when a consumer sets them, and they point at the Zensical theme.
+      deprecated =
+        old: new: value:
+        let
+          # A definition of one of the options that comes from a file other than
+          # the one of the module is a consumer that sets it. The file of the
+          # module carries the location of the `perSystem` option appended, so
+          # the comparison is a prefix one.
+          files = map toString (lib.getAttrFromPath old options).files;
+          set = !(lib.length files == 1 && lib.hasPrefix (toString moduleFile) (builtins.head files));
+        in
+        lib.warnIf set
+          "the option `${lib.concatStringsSep "." old}' is deprecated and will be removed in a later version, use `${lib.concatStringsSep "." new}' instead"
+          value;
+
       # The nixpkgs instance of the application. The theme is built with the
       # overlaid nixpkgs.
       pkgs = import inputs.nixpkgs {
@@ -83,26 +104,42 @@ in
         # The option is enabled by default: the stylesheet of the theme is
         # part of the documentation of the repository, and a consumer that
         # does not want it turns it off.
+        #
+        # Deprecated: the MkDocs theme is kept for compatibility and will be
+        # removed in a later version. Use the Zensical theme instead.
         enable = lib.mkEnableOption "the stylesheet of the theme in the sources of the documentation" // {
           default = true;
+          apply =
+            deprecated
+              [ "blueforest-theme" "mkdocs" "enable" ]
+              [ "blueforest-theme" "zensical" "enable" ];
         };
 
         docsDir = lib.mkOption {
           type = lib.types.str;
           default = "docs";
-          description = "The directory of the sources of the documentation, relative to the root of the project.";
+          description = "The directory of the sources of the documentation, relative to the root of the project. Deprecated: use `blueforest-theme.zensical.docsDir` instead.";
+          apply =
+            deprecated
+              [ "blueforest-theme" "mkdocs" "docsDir" ]
+              [ "blueforest-theme" "zensical" "docsDir" ];
         };
 
         path = lib.mkOption {
           type = lib.types.str;
           default = "assets/stylesheets/blueforest.css";
-          description = "The path of the stylesheet inside the sources of the documentation.";
+          description = "The path of the stylesheet inside the sources of the documentation. Deprecated: use `blueforest-theme.zensical.path` instead.";
+          apply = deprecated [ "blueforest-theme" "mkdocs" "path" ] [ "blueforest-theme" "zensical" "path" ];
         };
 
         preBuildHook = lib.mkOption {
           type = lib.types.lines;
           readOnly = true;
-          description = "The hook that installs the stylesheet in the sources of the documentation.";
+          description = "The hook that installs the stylesheet in the sources of the documentation. Deprecated: use `blueforest-theme.zensical.preBuildHook` instead.";
+          apply =
+            deprecated
+              [ "blueforest-theme" "mkdocs" "preBuildHook" ]
+              [ "blueforest-theme" "zensical" "preBuildHook" ];
           default = ''
             # The sources of the site are copied into the build directory
             # with the permissions they have in the store, and the store is

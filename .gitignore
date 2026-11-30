@@ -6,6 +6,7 @@
 result
 result-*
 site/
+.cache/
 .data/
 .vscode-exts/
 

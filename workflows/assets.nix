@@ -295,6 +295,16 @@ let
       ];
     }
     {
+      app = "zensical";
+      title = "Zensical";
+      files = [
+        {
+          src = "modules/zensical/themes/blueforest.css";
+          dst = "blueforest.css";
+        }
+      ];
+    }
+    {
       app = "claude-code";
       title = "Claude Code";
       files = [

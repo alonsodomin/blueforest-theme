@@ -705,6 +705,7 @@ jobs:
     - yazi
     - kitty
     - mkdocs
+    - zensical
     - claude-code
     - btop
     - lazygit
@@ -1002,6 +1003,54 @@ jobs:
         VERSION: ${{ steps.version.outputs.version }}
       name: Upload the asset to the release
       run: gh release upload "$TAG" "dist/blueforest-zed-theme-$VERSION.tar.gz" --clobber
+  zensical:
+    name: 'Zensical: Package'
+    needs:
+    - create-release
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Install CoCoGitto
+      uses: cocogitto/cocogitto-action@v4
+      with:
+        install-only: true
+    - id: version
+      name: Read the version of the application
+      run: |-
+        version=$(cog get-version --package zensical -f "$(cog get-version |& tail -1)" |& tail -1)
+
+        if [ -z "$version" ]; then
+          echo "The version of zensical is empty" >&2
+          exit 1
+        fi
+
+        echo "version=$version" >>"$GITHUB_OUTPUT"
+    - env:
+        VERSION: ${{ steps.version.outputs.version }}
+      name: Package the theme
+      run: |-
+        rm -rf staging
+        mkdir -p dist staging
+        mkdir -p "staging/."
+        cp "modules/zensical/themes/blueforest.css" "staging/blueforest.css"
+
+
+        # The changelog of the application, when it has one.
+        if [ -f "modules/zensical/CHANGELOG.md" ]; then
+          cp "modules/zensical/CHANGELOG.md" "staging/CHANGELOG.txt"
+        fi
+
+        tar -czf "dist/blueforest-zensical-theme-$VERSION.tar.gz" \
+          -C staging --files-from <(ls -A staging)
+    - env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ github.ref_name }}
+        VERSION: ${{ steps.version.outputs.version }}
+      name: Upload the asset to the release
+      run: gh release upload "$TAG" "dist/blueforest-zensical-theme-$VERSION.tar.gz"
+        --clobber
 name: Release
 'on':
   push:
