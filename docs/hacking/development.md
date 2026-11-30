@@ -117,9 +117,9 @@ for.
 
 The `workflows-validate` check renders the workflows into a scratch directory
 and compares them with the committed files. It fails when the rendered files
-are not the committed ones, and it runs on every event. On a pull request the
-CI renders the files and commits them to the branch, so the check reports the
-ones that are still out of sync.
+are not the committed ones, and it runs on every event. A pull request that
+changes the definitions has to carry the rendered files as well, or the check
+fails.
 
 The `workflows-lint` check renders the workflows and runs `actionlint` over the
 result. It does not depend on what is committed, so it runs on every pull

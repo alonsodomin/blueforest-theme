@@ -3,15 +3,17 @@
 // The configuration of Renovate.
 //
 // The application that updates the actions of the workflows reads their
-// versions from `workflows/lib.nix`, where the custom manager below finds
-// them. Dependabot cannot do it, because its `github-actions` ecosystem only
-// reads workflow files, and those are rendered from the definitions.
+// versions from two places: `workflows/lib.nix`, where the first custom
+// manager below finds the versions of the definitions, and the rendered
+// files under `.github/workflows/`, where the second one finds the same
+// versions in their `uses:` lines. The two managers extract the same
+// dependency names, so the application opens one pull request that carries
+// the two, and the check that compares the rendered files with the
+// definitions passes.
 //
-// The manager is the only one that runs, so that the application does not
-// open pull requests against the rendered files. It cannot render them
-// either, because the commands of the post-upgrade tasks are blocked on the
-// hosted application: the workflow of the CI renders them for its pull
-// requests instead.
+// Dependabot cannot read the definitions, because its `github-actions`
+// ecosystem only reads workflow files, and those are rendered from the
+// definitions.
 //
 // The second manager finds the version of the sbt prompt plugin. It is in
 // three places: the declaration of the plugin, the check that pins the
@@ -44,6 +46,18 @@
       managerFilePatterns: ["/^workflows\\/lib\\.nix$/"],
       matchStrings: [
         '"(?<depName>[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+)@(?<currentValue>v[^"]+)"',
+      ],
+      datasourceTemplate: "github-tags",
+      extractVersionTemplate: "^(?<version>.*)$",
+      versioningTemplate: "github-actions",
+      depTypeTemplate: "action",
+    },
+    {
+      customType: "regex",
+      description: "The versions of the actions in the rendered workflows",
+      managerFilePatterns: ["/^\\.github\\/workflows\\/.*\\.yml$/"],
+      matchStrings: [
+        "uses: (?<depName>[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+)@(?<currentValue>v[^\\s]+)",
       ],
       datasourceTemplate: "github-tags",
       extractVersionTemplate: "^(?<version>.*)$",

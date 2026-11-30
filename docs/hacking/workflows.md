@@ -18,7 +18,7 @@ result. Commit the rendered files with the definitions.
 
 | Definition | Rendered file | Purpose |
 | --- | --- | --- |
-| `workflows/ci.nix` | `.github/workflows/ci.yml` | Checks the repository and renders the workflows for pull requests |
+| `workflows/ci.nix` | `.github/workflows/ci.yml` | Checks the repository |
 | `workflows/docs.nix` | `.github/workflows/docs.yml` | Builds the documentation site and deploys it to GitHub Pages |
 | `workflows/release.nix` | `.github/workflows/release.yml` | Packages and publishes a release |
 
@@ -32,8 +32,8 @@ updates them in one place.
 
 The `workflows-validate` check renders the workflows into a scratch directory
 and compares them with the committed files. It fails when they differ, and it
-runs on every event. On a pull request the CI renders the files and commits
-them to the branch, so the check reports the ones that are still out of sync.
+runs on every event. A pull request that changes the definitions has to carry
+the rendered files as well, or the check fails.
 
 The `workflows-lint` check renders the workflows and runs `actionlint` over the
 result. It runs on every pull request, and it catches invalid expressions,
@@ -41,16 +41,12 @@ unknown inputs, and invalid job dependencies.
 
 ## The CI workflow
 
-The CI runs on pushes to `master` and on pull requests. It has four jobs:
+The CI runs on pushes to `master` and on pull requests. It has three jobs:
 
-- **Render the workflows** runs on pull requests from the repository itself. It
-  renders the workflows and commits the result to the branch. It skips pull
-  requests from forks, because their token is read-only.
 - **Checks** runs `nix flake check --impure` for the root flake, against the
   working tree. The root flake checks every application at once, because it
   composes the module of every one of them. It sets the environment variables
-  that enable the expensive editor checks, and skips the workflow comparison
-  on pull requests.
+  that enable the expensive editor checks.
 - **Conventional commits** checks the commit messages of the pull request, or
   of the push, with `cog check`. The changelog of a release is written out of
   them, so a commit that does not follow the conventional commits
@@ -99,8 +95,9 @@ actions in `workflows/lib.nix` and the version of the sbt prompt plugin. The
 configuration of Renovate is in `renovate.json5`; the configuration of
 Dependabot is in `.github/dependabot.yml`.
 
-Renovate cannot run commands in the hosted application, so the CI renders the
-workflows for its pull requests.
+Renovate cannot run commands in the hosted application, so its custom managers
+read the versions from `workflows/lib.nix` and from the `uses:` lines of the
+rendered files, and its pull requests carry the two.
 
 Both of them open their pull requests with the auto-merge enabled, so they are
 merged on their own when the checks of the repository have passed. The merge
