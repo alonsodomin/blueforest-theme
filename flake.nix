@@ -6,10 +6,12 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # Pinned to a commit until Home Manager cuts a 26.11 branch, so that
+    # neither `nix flake update` nor Dependabot moves it.
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/5f5abf5eb8de62d954232f3797b5bf4505656b91";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,8 +44,9 @@
 
     # nixvim, for the check that reads the theme of Neovim. The repository
     # owns the pin of it, so that the check of the application is not at the
-    # mercy of the release cycle of nixvim.
-    nixvim.url = "github:nix-community/nixvim";
+    # mercy of the release cycle of nixvim. Pinned to a commit for the same
+    # reason as Home Manager: nixvim has no 26.11 branch yet.
+    nixvim.url = "github:nix-community/nixvim/b67578f451bd779e79ec42f8153a403421a4b266";
 
     # The extension of Zed, which is the theme of the application.
     #
