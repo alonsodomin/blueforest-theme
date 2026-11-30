@@ -68,7 +68,9 @@ name: CI
 'on':
   pull_request:
     branches:
+    - release-26.11
     - master
   push:
     branches:
+    - release-26.11
     - master

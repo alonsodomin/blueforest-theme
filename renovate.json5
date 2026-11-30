@@ -21,6 +21,11 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
 
+  // The stable default branch and the unstable `master`: the version updates
+  // of each one are its own pull request, apart from the features that are
+  // forward-ported from `release-26.11` into `master`.
+  baseBranchPatterns: ["release-26.11", "master"],
+
   // Renovate merges the pull requests it opens on its own. It marks them for
   // the auto-merge of GitHub, and GitHub merges them when the checks that the
   // repository requires have passed: the merge gate of the CI is the one.

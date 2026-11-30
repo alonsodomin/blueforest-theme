@@ -13,7 +13,10 @@ _: {
   name = "Dependabot auto-merge";
 
   on = {
-    pull_request.branches = [ "master" ];
+    pull_request.branches = [
+      "release-26.11"
+      "master"
+    ];
   };
 
   # The token of a workflow that Dependabot triggers is read-only by

@@ -6,8 +6,8 @@
 # `packages.documentation`, so the deployed site is the one the checks build.
 # It is deployed to GitHub Pages with the official Pages actions.
 #
-# The workflow runs on pushes to `master`, on manual dispatch, and when the
-# release workflow calls it as its last step.
+# The workflow runs on pushes to `release-26.11`, on manual dispatch, and when
+# the release workflow calls it as its last step.
 _:
 let
   common = import ./lib.nix;
@@ -16,7 +16,7 @@ in
   name = "Documentation";
 
   on = {
-    push.branches = [ "master" ];
+    push.branches = [ "release-26.11" ];
     workflow_dispatch = { };
     workflow_call = { };
   };

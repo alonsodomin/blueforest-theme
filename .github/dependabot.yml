@@ -3,9 +3,10 @@
 # The dependency updates of the repository.
 #
 # The repository is a flake, and the applications are modules of it, so there
-# is one lock file, the one of the root flake. Dependabot watches it, and it
-# groups the updates by the name of the dependency, so that a pull request
-# carries every input that shares the dependency.
+# is one lock file, the one of the root flake. Dependabot watches it on both
+# branches, the stable `release-26.11` and the unstable `master`, and it groups
+# the updates by the name of the dependency, so that a pull request carries
+# every input that shares the dependency.
 #
 # Dependabot cannot enable the auto-merge of its own pull requests, so the
 # workflow of `.github/workflows/dependabot.yml` does it for them: GitHub
@@ -13,7 +14,8 @@
 version: 2
 
 updates:
-  # The inputs of the flake of the repository.
+  # The inputs of the flake of the repository, on the two branches that are
+  # kept up to date: the stable default branch and the unstable `master`.
   #
   # The actions of the workflows are updated by Renovate, not by Dependabot:
   # the workflows are rendered from their definitions in `workflows/`, and
@@ -22,6 +24,7 @@ updates:
   - package-ecosystem: "nix"
     directories:
       - "/"
+    target-branch: "release-26.11"
 
     schedule:
       interval: "weekly"
@@ -46,5 +49,30 @@ updates:
     #
     # The prefix of the scope of the dependency cannot be used: the scope it
     # writes is "deps", and CoCoGitto rejects it.
+    commit-message:
+      prefix: "chore(repo)"
+
+  # The same updates on `master`, the unstable branch.
+  - package-ecosystem: "nix"
+    directories:
+      - "/"
+    target-branch: "master"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+    groups:
+      nixpkgs:
+        patterns:
+          - nixpkgs
+          - home-manager
+
+      flake-inputs:
+        group-by: dependency-name
+        exclude-patterns:
+          - nixpkgs
+          - home-manager
+
     commit-message:
       prefix: "chore(repo)"

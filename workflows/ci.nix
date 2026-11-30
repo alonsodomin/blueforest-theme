@@ -8,8 +8,14 @@ in
 {
   name = "CI";
   on = {
-    push.branches = [ "master" ];
-    pull_request.branches = [ "master" ];
+    push.branches = [
+      "release-26.11"
+      "master"
+    ];
+    pull_request.branches = [
+      "release-26.11"
+      "master"
+    ];
   };
   jobs = {
     checks = {

@@ -52,7 +52,7 @@ The check is part of `nix flake check`.
 
 The site of the repository is published at
 <https://alonsodomin.github.io/blueforest-theme/>, and the documentation
-workflow builds it and deploys it on every push to `master`. See
+workflow builds it and deploys it on every push to `release-26.11`. See
 [Workflows](workflows.md) for the details.
 
 See [Development](development.md) for the rest of the development shell.

@@ -62,8 +62,8 @@ if [ "$branch" = "HEAD" ]; then
 	die "detached HEAD; check out a branch before releasing"
 fi
 
-if [ "$branch" != "master" ]; then
-	die "the release is made from master, not from $branch"
+if [ "$branch" != "release-26.11" ]; then
+	die "the release is made from release-26.11, not from $branch"
 fi
 
 if [ -n "$(git status --porcelain)" ]; then

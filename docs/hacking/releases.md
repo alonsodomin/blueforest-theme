@@ -177,9 +177,10 @@ nix flake update
 The root flake owns the pins of the repository, and the modules of the
 applications read the inputs they need from them.
 
-Dependabot watches the lock file and opens a pull request for the inputs that
-moved upstream. Renovate updates the versions of the actions in
-`workflows/lib.nix` and the version of the sbt prompt plugin.
+Dependabot watches the lock file on `release-26.11` and on `master`, and opens
+a pull request for the inputs that moved upstream on each branch. Renovate does
+the same with the versions of the actions in `workflows/lib.nix` and the version
+of the sbt prompt plugin.
 
 The commits of Dependabot follow the conventional commits specification, so
 that the changelog of a release can be generated out of them: they carry the

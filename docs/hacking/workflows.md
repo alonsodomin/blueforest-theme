@@ -41,7 +41,7 @@ unknown inputs, and invalid job dependencies.
 
 ## The CI workflow
 
-The CI runs on pushes to `master` and on pull requests. It has three jobs:
+The CI runs on pushes to `release-26.11` and `master`, and on pull requests. It has three jobs:
 
 - **Checks** runs `nix flake check --impure` for the root flake, against the
   working tree. The root flake checks every application at once, because it
@@ -69,8 +69,8 @@ the result of the checks it needs and fails when that result is not `success`.
 
 The documentation workflow builds the site with
 `nix build .#documentation`, uploads it with `actions/upload-pages-artifact`,
-and deploys it with `actions/deploy-pages`. It runs on pushes to `master`, on
-manual dispatch, and when the release workflow calls it.
+and deploys it with `actions/deploy-pages`. It runs on pushes to `release-26.11`,
+on manual dispatch, and when the release workflow calls it.
 
 The repository must have GitHub Pages configured with **GitHub Actions** as its
 source. The site is published at
@@ -91,9 +91,10 @@ See [Releases](releases.md) for the release process.
 ## Renovate and Dependabot
 
 Dependabot watches the lock files, and Renovate updates the versions of the
-actions in `workflows/lib.nix` and the version of the sbt prompt plugin. The
-configuration of Renovate is in `renovate.json5`; the configuration of
-Dependabot is in `.github/dependabot.yml`.
+actions in `workflows/lib.nix` and the version of the sbt prompt plugin. Both
+target `release-26.11` and `master`, so the updates of each branch are its own
+pull request. The configuration of Renovate is in `renovate.json5`; the
+configuration of Dependabot is in `.github/dependabot.yml`.
 
 Renovate cannot run commands in the hosted application, so its custom managers
 read the versions from `workflows/lib.nix` and from the `uses:` lines of the
