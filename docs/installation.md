@@ -60,9 +60,11 @@ The same aggregate works for Home Manager as `blueforest.homeModules.default`:
 ```
 
 The modules of VS Code and Zed are not part of the aggregates: they are
-imported explicitly, as the examples above do. The module of the theme of
-MkDocs is not part of them either, and it is a flake module:
-`inputs.blueforest.flakeModules.mkdocs`.
+imported explicitly, as the examples above do. The modules of the themes of
+MkDocs and of Zensical are not part of them either, and they are flake modules:
+`inputs.blueforest.flakeModules.mkdocs` and
+`inputs.blueforest.flakeModules.zensical`. The module of MkDocs is deprecated;
+use the one of Zensical.
 
 If you prefer to wire the overlay yourself:
 

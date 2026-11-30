@@ -21,7 +21,7 @@ application, is at
 | lazygit | <https://alonsodomin.github.io/blueforest-theme/themes/lazygit/> |
 | lazydocker | <https://alonsodomin.github.io/blueforest-theme/themes/lazydocker/> |
 | md-tui | <https://alonsodomin.github.io/blueforest-theme/themes/md-tui/> |
-| MkDocs | <https://alonsodomin.github.io/blueforest-theme/themes/mkdocs/> |
+| MkDocs | <https://alonsodomin.github.io/blueforest-theme/themes/mkdocs/> (deprecated) |
 | Neovim | <https://alonsodomin.github.io/blueforest-theme/themes/neovim/> |
 | Noctalia | <https://alonsodomin.github.io/blueforest-theme/themes/noctalia/> |
 | OpenCode | <https://alonsodomin.github.io/blueforest-theme/themes/opencode/> |
@@ -30,6 +30,7 @@ application, is at
 | VS Code | [Install from Open VSX](https://alonsodomin.github.io/blueforest-theme/themes/vscode/) |
 | Yazi | <https://alonsodomin.github.io/blueforest-theme/themes/yazi/> |
 | Zed | <https://alonsodomin.github.io/blueforest-theme/themes/zed/> |
+| Zensical | <https://alonsodomin.github.io/blueforest-theme/themes/zensical/> |
 
 ## Installation
 

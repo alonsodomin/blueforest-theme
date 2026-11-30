@@ -11,11 +11,12 @@ combined ones.
 | `flakeModules.bat` | The module of the bat theme, for flake-parts |
 | `flakeModules.btop` | The module of the btop theme, for flake-parts |
 | `flakeModules.claude-code` | The module of the Claude Code theme, for flake-parts |
-| `flakeModules.default` | The modules of every application, except the one of MkDocs |
+| `flakeModules.default` | The modules of every application, except the ones of MkDocs and Zensical |
 | `flakeModules.lazygit` | The module of the lazygit theme, for flake-parts |
 | `flakeModules.lazydocker` | The module of the lazydocker theme, for flake-parts |
 | `flakeModules.md-tui` | The module of the md-tui theme, for flake-parts |
-| `flakeModules.mkdocs` | The module of the MkDocs theme, for flake-parts |
+| `flakeModules.mkdocs` | The module of the MkDocs theme, for flake-parts. Deprecated |
+| `flakeModules.zensical` | The module of the Zensical theme, for flake-parts |
 | `flakeModules.noctalia` | The module of the Noctalia theme, for flake-parts |
 | `homeModules.bat` | The module of the bat theme |
 | `homeModules.btop` | The module of the btop theme |
@@ -37,13 +38,14 @@ combined ones.
 | `overlays.bat` | Adds `pkgs.blueforest-bat-theme` to a nixpkgs instance. The aggregate does not compose it |
 | `overlays.btop` | Adds `pkgs.blueforest-btop-theme` to a nixpkgs instance |
 | `overlays.claude-code` | Adds `pkgs.blueforest-claude-code-theme` to a nixpkgs instance |
-| `overlays.default` | Adds the packages of the VS Code, Starship, OpenCode, sbt, Neovim, eza, Zed, Yazi, kitty, MkDocs, Claude Code, btop, lazygit, lazydocker, md-tui, Noctalia, and bat applications to a nixpkgs instance |
+| `overlays.default` | Adds the packages of the VS Code, Starship, OpenCode, sbt, Neovim, eza, Zed, Yazi, kitty, MkDocs, Zensical, Claude Code, btop, lazygit, lazydocker, md-tui, Noctalia, and bat applications to a nixpkgs instance |
 | `overlays.eza` | Adds `pkgs.blueforest-eza-theme` to a nixpkgs instance |
 | `overlays.kitty` | Adds `pkgs.blueforest-kitty-theme` to a nixpkgs instance |
 | `overlays.lazygit` | Adds `pkgs.blueforest-lazygit-theme` to a nixpkgs instance |
 | `overlays.lazydocker` | Adds `pkgs.blueforest-lazydocker-theme` to a nixpkgs instance |
 | `overlays.md-tui` | Adds `pkgs.blueforest-md-tui-theme` to a nixpkgs instance |
-| `overlays.mkdocs` | Adds `pkgs.blueforest-mkdocs-theme` to a nixpkgs instance |
+| `overlays.mkdocs` | Adds `pkgs.blueforest-mkdocs-theme` to a nixpkgs instance. Deprecated |
+| `overlays.zensical` | Adds `pkgs.blueforest-zensical-theme` to a nixpkgs instance |
 | `overlays.noctalia` | Adds `pkgs.blueforest-noctalia-theme` to a nixpkgs instance |
 | `overlays.neovim` | Adds `pkgs.blueforest-neovim-theme` to a nixpkgs instance |
 | `overlays.opencode` | Adds `pkgs.blueforest-opencode-theme` to a nixpkgs instance |
@@ -71,6 +73,7 @@ combined ones.
 | `packages.<system>.blueforest-vscode-theme` | The theme as a VS Code extension package |
 | `packages.<system>.blueforest-yazi-theme` | The theme for Yazi, as a flavour |
 | `packages.<system>.blueforest-zed-theme` | The theme for Zed, as an extension |
+| `packages.<system>.blueforest-zensical-theme` | The theme for Zensical |
 | `packages.<system>.blueforest-changelog` | The program that shows the changelog of the unreleased changes |
 | `packages.<system>.blueforest-release` | The program that releases the repository |
 | `packages.<system>.cog` | CoCoGitto, the conventional commit toolbox of the repository |
@@ -86,7 +89,7 @@ others:
 | Output | Description |
 | --- | --- |
 | `flakeModules.<app>` | The module of the application, for flake-parts |
-| `flakeModules.default` | The modules of every application, except the one of MkDocs |
+| `flakeModules.default` | The modules of every application, except the ones of MkDocs and Zensical |
 
 The module of an application takes the inputs of that application as a static
 argument, so a consumer that imports it needs no `devshell`, `home-manager` or
@@ -97,11 +100,13 @@ consumer.
 Every module carries a key of its own, so that the module system evaluates it
 once when it is imported by more than one place.
 
-The module of the MkDocs theme is the exception: it is a helper that installs
-the stylesheet in the sources of a documentation site. It takes the
-`mkdocs-flake` input of the consumer when it has one, and the one of the
-application otherwise, so a consumer that imports it needs no `mkdocs-flake`
-input of its own. It is not part of `flakeModules.default`, because the module
-of `mkdocs-flake` declares arguments, and a module that declares arguments can
-only be imported once per flake. A consumer that wants the theme of MkDocs
-imports `flakeModules.mkdocs`, which is the only way to get it.
+The modules of the MkDocs theme and of the Zensical theme are the exception:
+they are helpers that install the stylesheet in the sources of a documentation
+site. They take the `mkdocs-flake` and `zensical-flake` inputs of the consumer
+when it has them, and the ones of the application otherwise, so a consumer that
+imports them needs no input of its own. They are not part of
+`flakeModules.default`, because the modules of `mkdocs-flake` and of
+`zensical-flake` declare arguments, and a module that declares arguments can
+only be imported once per flake. A consumer that wants one of those themes
+imports `flakeModules.mkdocs` or `flakeModules.zensical`, which are the only
+way to get them. The module of MkDocs is deprecated; use the one of Zensical.

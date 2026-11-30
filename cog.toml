@@ -43,6 +43,7 @@ scopes = [
   "vscode",
   "yazi",
   "zed",
+  "zensical",
 ]
 
 # The merge commits say nothing about the change they bring.
@@ -137,3 +138,7 @@ changelog_path = "modules/yazi/CHANGELOG.md"
 [monorepo.packages.zed]
 path = "modules/zed"
 changelog_path = "modules/zed/CHANGELOG.md"
+
+[monorepo.packages.zensical]
+path = "modules/zensical"
+changelog_path = "modules/zensical/CHANGELOG.md"

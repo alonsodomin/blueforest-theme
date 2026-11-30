@@ -58,19 +58,11 @@ command = '''
 '''
 
 [[commands]]
-name = "serve-docs"
+name = "docs"
 category = "documentation"
-help = "Serve the documentation site locally"
+help = "Render the documentation site and serve it locally, watching for changes"
 command = '''
-  exec "${PRJ_ROOT:-.}/tools/docs.sh" serve "$@"
-'''
-
-[[commands]]
-name = "watch-docs"
-category = "documentation"
-help = "Serve the documentation site and generate it again on every change"
-command = '''
-  exec "${PRJ_ROOT:-.}/tools/docs.sh" watch "$@"
+  exec "${PRJ_ROOT:-.}/tools/docs.sh" docs "$@"
 '''
 
 [[commands]]

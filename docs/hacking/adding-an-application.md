@@ -112,7 +112,7 @@ application that publishes its theme to a registry of its own, such as VS Code
 and Zed, leads with that registry instead, and its installation with Nix
 carries a note that the route is meant for developing and testing the theme.
 
-Add it to the navigation in `mkdocs.yml`, to the table in `docs/themes/index.md`,
+Add it to the navigation in `zensical.toml`, to the table in `docs/themes/index.md`,
 and to the table in the root `README.md`.
 
 Keep the installation snippets in the documentation in sync with the

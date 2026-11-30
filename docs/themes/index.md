@@ -14,7 +14,7 @@ installed.
 | lazygit     | [Nix](lazygit.md) or [release asset](lazygit.md)     |
 | lazydocker  | [Nix](lazydocker.md) or [release asset](lazydocker.md) |
 | md-tui      | [Nix](md-tui.md) or [release asset](md-tui.md)       |
-| MkDocs      | [Nix](mkdocs.md) or [release asset](mkdocs.md)       |
+| MkDocs      | [Nix](mkdocs.md) or [release asset](mkdocs.md) (deprecated) |
 | Neovim      | [Nix](neovim.md) or [release asset](neovim.md)       |
 | Noctalia    | [Nix](noctalia.md) or [release asset](noctalia.md)   |
 | OpenCode    | [Nix](opencode.md) or [release asset](opencode.md)   |
@@ -23,6 +23,7 @@ installed.
 | VS Code     | [Open VSX](vscode.md) or [Nix](vscode.md)            |
 | Yazi        | [Nix](yazi.md) or [release asset](yazi.md)           |
 | Zed         | [Extension Gallery](zed.md) or [Nix](zed.md)         |
+| Zensical    | [Nix](zensical.md) or [release asset](zensical.md)   |
 
 The release assets are attached to the
 [GitHub releases](https://github.com/alonsodomin/blueforest-theme/releases).

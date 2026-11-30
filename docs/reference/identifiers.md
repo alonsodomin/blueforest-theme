@@ -27,8 +27,10 @@ by default:
 
 The themes of VS Code and of Zed have no switch: they are installed as a
 package and as an extension. The theme of Neovim has no switch either: the
-nixvim module is imported explicitly. The stylesheet of MkDocs has one of its
-own, `blueforest-theme.mkdocs.enable`, and it is enabled by default.
+nixvim module is imported explicitly. The stylesheet of Zensical has one of its
+own, `blueforest-theme.zensical.enable`, and it is enabled by default. The
+stylesheet of MkDocs has one of its own, `blueforest-theme.mkdocs.enable`, and
+it is enabled by default, but it is deprecated and warns.
 
 The themes of bat, of Claude Code, of kitty and of md-tui have a switch of
 the variant as well, `blueforest-theme.<application>.variant`, and it is
@@ -161,4 +163,9 @@ application. A configuration that enables both fails to evaluate.
   `blueforest`, the name of the file `blueforest.css`, which MkDocs reads
   through the `extra_css` option of its configuration. The theme recolours
   both schemes of Material for MkDocs: the dark one, `slate`, and the light
-  one, `default`.
+  one, `default`. The package, the module and the options are deprecated.
+- The Zensical package is `blueforest-zensical-theme`. The Zensical stylesheet
+  is `blueforest`, the name of the file `blueforest.css`, which Zensical reads
+  through the `extra_css` option of its configuration. The theme recolours
+  both schemes of Material: the dark one, `slate`, and the light one,
+  `default`.

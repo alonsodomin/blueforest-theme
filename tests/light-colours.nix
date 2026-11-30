@@ -41,6 +41,8 @@
   yazi,
   # The stylesheet of MkDocs, which carries a set of variables per mode.
   mkdocs,
+  # The stylesheet of Zensical, which carries a set of variables per mode.
+  zensical,
   # The theme of Zed, which carries a theme per mode.
   zed,
   # The light theme of kitty, which paints the terminal.
@@ -83,6 +85,10 @@ pkgs.runCommand "blueforest-light-colours-check"
       # The stylesheet of MkDocs carries a set of variables per mode, and
       # only the light one is the colours of the light palette.
       sed -n '/\[data-md-color-scheme="default"\]/,/^}/p' ${mkdocs} \
+        | grep -oE '#[0-9A-Fa-f]{6}'
+
+      # The stylesheet of Zensical is the port of the one of MkDocs.
+      sed -n '/\[data-md-color-scheme="default"\]/,/^}/p' ${zensical} \
         | grep -oE '#[0-9A-Fa-f]{6}'
 
       # And the theme of Zed carries a theme per mode, and only the light

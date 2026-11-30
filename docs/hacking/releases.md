@@ -132,7 +132,8 @@ the theme and the changelog of the application.
 | Zed | `blueforest-zed-theme-<version>.tar.gz` |
 | Yazi | `blueforest-yazi-theme-<version>.tar.gz` |
 | kitty | `blueforest-kitty-theme-<version>.tar.gz` |
-| MkDocs | `blueforest-mkdocs-theme-<version>.tar.gz` |
+| MkDocs | `blueforest-mkdocs-theme-<version>.tar.gz` (deprecated) |
+| Zensical | `blueforest-zensical-theme-<version>.tar.gz` |
 | Claude Code | `blueforest-claude-code-theme-<version>.tar.gz` |
 | btop | `blueforest-btop-theme-<version>.tar.gz` |
 | lazygit | `blueforest-lazygit-theme-<version>.tar.gz` |
