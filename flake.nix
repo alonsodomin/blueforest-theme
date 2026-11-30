@@ -8,10 +8,8 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # Pinned to a commit until Home Manager cuts a 26.11 branch, so that
-    # neither `nix flake update` nor Dependabot moves it.
     home-manager = {
-      url = "github:nix-community/home-manager/5f5abf5eb8de62d954232f3797b5bf4505656b91";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
