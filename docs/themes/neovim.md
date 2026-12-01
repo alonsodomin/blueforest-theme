@@ -30,9 +30,12 @@ winbar: a `NavicIcons*` group per symbol kind, plus `NavicText` and
 plugin paints them only when its `highlight` option is on, so a breadcrumb
 takes `require("nvim-navic").setup({ highlight = true })`.
 
-It also links `FzfLuaDirPart` to `Directory`, the group fzf-lua paints the
-directory half of its `path.dirname_first` entries with: upstream links it to
-`Comment`, and a folder is not a comment.
+It also paints the `FzfLuaDirPart` group, the one fzf-lua uses for the
+directory half of its `path.dirname_first` entries. Upstream links it to
+`Comment`, to push back a part of the path fzf-lua does not match on; here
+`Comment` is the bright green of the syntax, so the theme paints it with the
+colour it gives the text it de-emphasises, a step under the file name and
+still readable.
 
 ## Install with Nix
 

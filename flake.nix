@@ -42,8 +42,7 @@
 
     # nixvim, for the check that reads the theme of Neovim. The repository
     # owns the pin of it, so that the check of the application is not at the
-    # mercy of the release cycle of nixvim. Pinned to a commit for the same
-    # reason as Home Manager: nixvim has no 26.11 branch yet.
+    # mercy of the release cycle of nixvim.
     nixvim.url = "github:nix-community/nixvim";
 
     # The extension of Zed, which is the theme of the application.
