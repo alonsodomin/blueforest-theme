@@ -291,7 +291,7 @@
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.11",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -312,7 +312,6 @@
       },
       "original": {
         "owner": "nix-community",
-        "ref": "nixos-26.11",
         "repo": "nixvim",
         "type": "github"
       }
@@ -443,6 +442,7 @@
       },
       "original": {
         "owner": "nix-systems",
+        "ref": "future-26.11",
         "repo": "default",
         "type": "github"
       }
