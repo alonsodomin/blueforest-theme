@@ -6,10 +6,10 @@
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -44,7 +44,7 @@
     # owns the pin of it, so that the check of the application is not at the
     # mercy of the release cycle of nixvim. Pinned to a commit for the same
     # reason as Home Manager: nixvim has no 26.11 branch yet.
-    nixvim.url = "github:nix-community/nixvim/b67578f451bd779e79ec42f8153a403421a4b266";
+    nixvim.url = "github:nix-community/nixvim";
 
     # The extension of Zed, which is the theme of the application.
     #
