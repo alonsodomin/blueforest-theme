@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# The indentation of the sources.
+#
+# shfmt, prettier and stylua read this file themselves, so their settings live
+# here; nixfmt, taplo and xmllint do not read it, and this file mirrors the two
+# spaces they produce for the editors.
+
+root = true
+
+[*.{sh,bash}]
+indent_style = tab
+
+[.envrc]
+indent_style = tab
+
+[*.nix]
+indent_style = space
+indent_size = 2
+
+[*.lua]
+indent_style = space
+indent_size = 2
+max_line_length = 120
+
+[*.toml]
+indent_style = space
+indent_size = 2
+
+[*.{json,json5,yaml,yml,css}]
+indent_style = space
+indent_size = 2
+
+[*.{xml,tmTheme,svg}]
+indent_style = space
+indent_size = 2
