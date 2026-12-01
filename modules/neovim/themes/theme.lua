@@ -643,9 +643,12 @@ local function plugins(palette, background)
     TelescopePreviewNormal = { bg = palette.bg },
 
     -- fzf-lua's `path.dirname_first` formatter paints the directory half of each
-    -- entry with `FzfLuaDirPart`, which upstream links to `Comment`; a folder is
-    -- not a comment, so it takes the directory colour.
-    FzfLuaDirPart = { link = "Directory" },
+    -- entry with `FzfLuaDirPart`, which upstream links to `Comment` to push it
+    -- back, because fzf-lua matches file names and not directory names. `Comment`
+    -- is the bright green of the syntax here, so the prefix takes the colour the
+    -- theme gives the text it de-emphasises: still readable, a step under the
+    -- file name.
+    FzfLuaDirPart = { fg = palette.bg_sel },
 
     NvimTreeRootFolder = { fg = palette.operator, bold = true },
     NvimTreeIndentMarker = { fg = palette.bg_sel },

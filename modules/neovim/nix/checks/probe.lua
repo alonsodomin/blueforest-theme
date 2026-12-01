@@ -125,10 +125,11 @@ for group, colours in pairs(expected) do
 end
 
 -- fzf-lua paints the directory half of its `path.dirname_first` entries with
--- `FzfLuaDirPart`, which upstream links to `Comment`; the theme links it to
--- `Directory`, so the resolved colour is the directory one.
+-- `FzfLuaDirPart`, which upstream links to `Comment` to push it back; the theme
+-- keeps the intent without the green, so the resolved colour is the one it
+-- gives the text it de-emphasises.
 local fzf_dir_part = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
-assert(fzf_dir_part.fg == 0x91ccff, "fzf-lua's directory part is not the directory colour")
+assert(fzf_dir_part.fg == 0x3a5f8a, "fzf-lua's directory part is not the de-emphasised colour")
 
 assert_bufferline_backgrounds()
 
@@ -238,7 +239,7 @@ for group, colours in pairs(expectedLight) do
 end
 
 local fzf_dir_part_light = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
-assert(fzf_dir_part_light.fg == 0x1b7a70, "the light fzf-lua directory part is not the light directory colour")
+assert(fzf_dir_part_light.fg == 0x3a5f8a, "the light fzf-lua directory part is not the de-emphasised colour")
 
 assert_bufferline_backgrounds()
 
