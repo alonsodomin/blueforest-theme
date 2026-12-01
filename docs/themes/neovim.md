@@ -30,6 +30,10 @@ winbar: a `NavicIcons*` group per symbol kind, plus `NavicText` and
 plugin paints them only when its `highlight` option is on, so a breadcrumb
 takes `require("nvim-navic").setup({ highlight = true })`.
 
+It also links `FzfLuaDirPart` to `Directory`, the group fzf-lua paints the
+directory half of its `path.dirname_first` entries with: upstream links it to
+`Comment`, and a folder is not a comment.
+
 ## Install with Nix
 
 The theme comes as a module of nixvim, which is imported into the

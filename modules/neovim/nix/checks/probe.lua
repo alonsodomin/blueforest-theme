@@ -124,6 +124,12 @@ for group, colours in pairs(expected) do
   end
 end
 
+-- fzf-lua paints the directory half of its `path.dirname_first` entries with
+-- `FzfLuaDirPart`, which upstream links to `Comment`; the theme links it to
+-- `Directory`, so the resolved colour is the directory one.
+local fzf_dir_part = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
+assert(fzf_dir_part.fg == 0x91ccff, "fzf-lua's directory part is not the directory colour")
+
 assert_bufferline_backgrounds()
 
 -- lualine reads its theme from the `lua/lualine/themes` directory of the
@@ -230,6 +236,9 @@ for group, colours in pairs(expectedLight) do
     assert(hl[what] == colour, string.format("%s.%s is %s, not %s", group, what, tostring(hl[what]), tostring(colour)))
   end
 end
+
+local fzf_dir_part_light = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
+assert(fzf_dir_part_light.fg == 0x1b7a70, "the light fzf-lua directory part is not the light directory colour")
 
 assert_bufferline_backgrounds()
 
