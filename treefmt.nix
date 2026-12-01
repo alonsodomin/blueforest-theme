@@ -68,18 +68,11 @@ in
 
   programs.taplo.enable = true;
 
-  # The Lua sources of the themes. The settings are the ones of LazyVim, which
-  # the theme of Neovim is written for.
-  programs.stylua = {
-    enable = true;
+  # The Lua sources of the themes. The indentation comes from `.editorconfig`,
+  # which StyLua reads; only the sorting of the requires stays here.
+  programs.stylua.enable = true;
 
-    settings = {
-      indent_type = "Spaces";
-      indent_width = 2;
-      column_width = 120;
-      sort_requires.enabled = true;
-    };
-  };
+  settings.formatter.stylua.options = [ "--sort-requires" ];
 
   programs.prettier = {
     enable = true;
@@ -144,12 +137,9 @@ in
     disabled-lints = [ "repeated_keys" ];
   };
 
-  programs.shfmt = {
-    enable = true;
-
-    # The scripts of the repository are indented with tabs.
-    indent_size = 0;
-  };
+  # The scripts of the repository are indented with tabs, as `.editorconfig`
+  # says, and shfmt reads it.
+  programs.shfmt.enable = true;
 
   # shellcheck exits non-zero on findings, which makes treefmt fail the run.
   programs.shellcheck = {
