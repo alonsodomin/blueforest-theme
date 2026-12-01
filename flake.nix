@@ -44,7 +44,7 @@
     # owns the pin of it, so that the check of the application is not at the
     # mercy of the release cycle of nixvim. Pinned to a commit for the same
     # reason as Home Manager: nixvim has no 26.11 branch yet.
-    nixvim.url = "github:nix-community/nixvim/b67578f451bd779e79ec42f8153a403421a4b266";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     # The extension of Zed, which is the theme of the application.
     #
