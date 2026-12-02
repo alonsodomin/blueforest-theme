@@ -19,8 +19,8 @@
 return {
   normal = {
     a = { fg = "#141F2E", bg = "#FFCC33" },
-    b = { fg = "#141F2E", bg = "#1B7A70" },
-    c = { fg = "#E8ECF2", bg = "#1E5C1E" },
+    b = { fg = "#B3871F", bg = "#273E5C" },
+    c = { fg = "#141F2E", bg = "#E8ECF2" },
   },
   insert = {
     a = { fg = "#E8ECF2", bg = "#1E5C1E" },

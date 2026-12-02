@@ -57,8 +57,8 @@ local function groups(palette)
     Structure = { fg = palette.type },
     Typedef = { fg = palette.type },
 
-    Special = { fg = palette.library },
-    SpecialChar = { fg = palette.library },
+    Special = { fg = palette.special },
+    SpecialChar = { fg = palette.special },
     Tag = { fg = palette.tag },
     Delimiter = { fg = palette.parameter },
     SpecialComment = { fg = palette.comment, italic = true },
