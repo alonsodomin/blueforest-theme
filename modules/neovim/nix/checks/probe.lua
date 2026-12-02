@@ -163,6 +163,34 @@ for mode, colour in pairs(darkModes) do
   assert(hl.bg == colour, string.format("lualine_a_%s is %s, not %s", mode, tostring(hl.bg), tostring(colour)))
 end
 
+-- Every other section carries its own colour, so lualine's fallback from `x`
+-- to `c` and from `y` to `b` never paints one with another's, and none of
+-- them is the green of the old status.
+local darkSections = {
+  b = 0x273e5c,
+  c = 0x1b2b40,
+  x = 0x141f2e,
+  y = 0x0a101d,
+}
+for section, colour in pairs(darkSections) do
+  local hl = vim.api.nvim_get_hl(0, { name = "lualine_" .. section .. "_normal" })
+  assert(hl.bg == colour, string.format("lualine_%s_normal is %s, not %s", section, tostring(hl.bg), tostring(colour)))
+end
+
+-- `z` is left out on purpose, so lualine falls back to `a` and the last
+-- section mirrors the mode at both ends of the statusline.
+local highlight = require("lualine.highlight")
+local mode_utils = require("lualine.utils.mode")
+local getMode = mode_utils.get_mode
+for _, m in ipairs({ "NORMAL", "INSERT", "VISUAL" }) do
+  mode_utils.get_mode = function()
+    return m
+  end
+  local wanted = string.format("%%#lualine_a_%s#", m:lower())
+  assert(highlight.format_highlight("z", true) == wanted, string.format("z does not follow a in %s", m))
+end
+mode_utils.get_mode = getMode
+
 -- The light variant is a colourscheme of its own, and Neovim reads it.
 vim.cmd.colorscheme("blueforest-light")
 assert(vim.g.colors_name == "blueforest-light", "the light colourscheme did not set its name")
@@ -267,5 +295,28 @@ for mode, colour in pairs(lightModes) do
   local hl = vim.api.nvim_get_hl(0, { name = "lualine_a_" .. mode })
   assert(hl.bg == colour, string.format("lualine_a_%s is %s, not %s", mode, tostring(hl.bg), tostring(colour)))
 end
+
+-- The sections of the light variant carry their own colours too, and none of
+-- them is the green of the old status.
+local lightSections = {
+  b = 0x273e5c,
+  c = 0xe8ecf2,
+  x = 0xe0e4ea,
+  y = 0xc9cdd3,
+}
+for section, colour in pairs(lightSections) do
+  local hl = vim.api.nvim_get_hl(0, { name = "lualine_" .. section .. "_normal" })
+  assert(hl.bg == colour, string.format("lualine_%s_normal is %s, not %s", section, tostring(hl.bg), tostring(colour)))
+end
+
+-- And `z` follows `a` in the light variant as well.
+for _, m in ipairs({ "NORMAL", "INSERT", "VISUAL" }) do
+  mode_utils.get_mode = function()
+    return m
+  end
+  local wanted = string.format("%%#lualine_a_%s#", m:lower())
+  assert(highlight.format_highlight("z", true) == wanted, string.format("the light z does not follow a in %s", m))
+end
+mode_utils.get_mode = getMode
 
 print("the theme of the repository is the theme Neovim and lualine read")

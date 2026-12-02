@@ -13,14 +13,18 @@
 -- from. lualine finds it on its own: the `auto` theme looks the theme up by
 -- the name of the colourscheme, which is `blueforest` as well.
 --
--- Every mode carries its own colour for the section of the mode, and the
--- sections a mode does not describe fall back to `normal`, which is what
--- lualine does with a section a mode does not describe.
+-- Every section carries its own colour, so lualine's fallback from `x` to `c`
+-- and from `y` to `b` never paints one with another's, and every mode carries
+-- its own colour for the section of the mode. `z` is left out on purpose:
+-- lualine falls back from `z` to `a`, so the last section mirrors the first
+-- and the mode reaches both ends of the statusline.
 return {
   normal = {
     a = { fg = "#0A101D", bg = "#ffcc33" },
     b = { fg = "#FFCC33", bg = "#273E5C" },
     c = { fg = "#D0D0D0", bg = "#1B2B40" },
+    x = { fg = "#D0D0D0", bg = "#141F2E" },
+    y = { fg = "#D0D0D0", bg = "#0A101D" },
   },
   insert = {
     a = { fg = "#0A101D", bg = "#80ff80" },
@@ -41,5 +45,7 @@ return {
     a = { fg = "#e7e7e7", bg = "#0A101D" },
     b = { fg = "#e7e7e7", bg = "#1b2b40" },
     c = { fg = "#e7e7e7", bg = "#1b2b40" },
+    x = { fg = "#e7e7e7", bg = "#141f2e" },
+    y = { fg = "#e7e7e7", bg = "#0a101d" },
   },
 }
