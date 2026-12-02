@@ -41,7 +41,7 @@ theme.setup({
     tag = "#219186",
     attribute = "#333333",
     library = "#FFCC33",
-    special = "#B02A28",
+    special = "#FFCC33",
 
     diff_add = "#1E5C1E",
     diff_del = "#B02A28",
