@@ -95,8 +95,10 @@ local expected = {
   BufferLineHintDiagnostic = { fg = 0x91ccff, bg = 0x0f1722 },
   BufferLineHintDiagnosticVisible = { fg = 0x91ccff, bg = 0x121c2a },
 
-  -- The inactive states wear the neutral foreground, not Comment, on the body
-  -- bufferline derives for them.
+  -- The selected tab wears the window bar's background, and the inactive
+  -- states wear the neutral foreground, not Comment, on the body bufferline
+  -- derives for them.
+  BufferLineBufferSelected = { fg = 0xd0d0d0, bg = 0x1b2b40 },
   BufferLineBackground = { fg = 0xd0d0d0, bg = 0x0f1722 },
   BufferLineBufferVisible = { fg = 0xd0d0d0, bg = 0x121c2a },
   BufferLineCloseButtonVisible = { fg = 0xd0d0d0, bg = 0x121c2a },
@@ -189,7 +191,7 @@ end
 -- carries no background, so the statusline paints it with `StatusLine`.
 local darkSections = {
   b = 0x273e5c,
-  c = 0x3a5f8a,
+  c = 0x1b2b40,
   y = 0x1b2b40,
 }
 for section, colour in pairs(darkSections) do
@@ -199,7 +201,7 @@ end
 local darkX = vim.api.nvim_get_hl(0, { name = "lualine_x_normal" })
 assert(darkX.bg == nil, string.format("lualine_x_normal is %s, not transparent", tostring(darkX.bg)))
 assert(
-  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0x273e5c,
+  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0x1b2b40,
   "the statusline is not the colour the section wears"
 )
 
@@ -266,8 +268,10 @@ local expectedLight = {
   BufferLineHintDiagnostic = { fg = 0x1b7a70, bg = 0xcccfd4 },
   BufferLineHintDiagnosticVisible = { fg = 0x1b7a70, bg = 0xd5d9de },
 
-  -- The inactive states in the light palette, over the bodies bufferline
-  -- derives for a bright Normal.
+  -- The selected tab wears the window bar's background, and the inactive
+  -- states in the light palette over the bodies bufferline derives for a
+  -- bright Normal.
+  BufferLineBufferSelected = { fg = 0x141f2e, bg = 0xe8ecf2 },
   BufferLineBackground = { fg = 0x141f2e, bg = 0xcccfd4 },
   BufferLineBufferVisible = { fg = 0x141f2e, bg = 0xd5d9de },
   BufferLineCloseButtonVisible = { fg = 0x141f2e, bg = 0xd5d9de },
@@ -353,7 +357,7 @@ end
 local lightX = vim.api.nvim_get_hl(0, { name = "lualine_x_normal" })
 assert(lightX.bg == nil, string.format("lualine_x_normal is %s, not transparent", tostring(lightX.bg)))
 assert(
-  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0x3a5f8a,
+  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0xe8ecf2,
   "the light statusline is not the colour the section wears"
 )
 

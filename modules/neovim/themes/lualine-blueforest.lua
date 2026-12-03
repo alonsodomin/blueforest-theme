@@ -24,7 +24,7 @@ return {
   normal = {
     a = { fg = "#0A101D", bg = "#ffcc33" },
     b = { fg = "#FFCC33", bg = "#273E5C" },
-    c = { fg = "#D0D0D0", bg = "#3a5f8a" },
+    c = { fg = "#D0D0D0", bg = "#1b2b40" },
     x = { fg = "#D0D0D0" },
     y = { fg = "#D0D0D0", bg = "#1b2b40" },
   },
