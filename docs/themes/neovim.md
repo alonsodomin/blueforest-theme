@@ -158,7 +158,10 @@ require("lualine").setup({
 })
 ```
 
-Every section carries its own colour, so a configuration that names all of
-them does not get one painted with another's. `lualine_z` is left out of the
-theme on purpose: lualine falls back to `lualine_a`, so the last section
-mirrors the first and the mode reaches both ends of the statusline.
+Every section but the normal `lualine_x` carries its own colour, so a
+configuration that names all of them does not get one painted with another's.
+The normal `lualine_x` carries no background, so it wears the background of the
+line it is on: `StatusLine` in the statusline and `WinBar` in the winbar.
+`lualine_z` is left out of the theme on purpose: lualine falls back to
+`lualine_a`, so the last section mirrors the first and the mode reaches both
+ends of the statusline.

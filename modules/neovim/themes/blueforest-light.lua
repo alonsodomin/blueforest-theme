@@ -48,8 +48,8 @@ theme.setup({
     diff_chg = "#C57633",
     diff_header = "#141F2E",
 
-    status = "#1E5C1E",
-    status_nofolder = "#3A5F8A",
+    status = "#3A5F8A",
+    status_nofolder = "#1E5C1E",
     status_debug = "#C57633",
     status_remote = "#B02A28",
 

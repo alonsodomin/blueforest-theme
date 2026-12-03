@@ -163,19 +163,24 @@ for mode, colour in pairs(darkModes) do
   assert(hl.bg == colour, string.format("lualine_a_%s is %s, not %s", mode, tostring(hl.bg), tostring(colour)))
 end
 
--- Every other section carries its own colour, so lualine's fallback from `x`
--- to `c` and from `y` to `b` never paints one with another's, and none of
--- them is the green of the old status.
+-- `b`, `c` and `y` carry their own colour, so lualine's fallback from `x` to
+-- `c` and from `y` to `b` never paints one with another's. The normal `x`
+-- carries no background, so the statusline paints it with `StatusLine`.
 local darkSections = {
   b = 0x273e5c,
-  c = 0x1b2b40,
-  x = 0x141f2e,
-  y = 0x0a101d,
+  c = 0x3a5f8a,
+  y = 0x1b2b40,
 }
 for section, colour in pairs(darkSections) do
   local hl = vim.api.nvim_get_hl(0, { name = "lualine_" .. section .. "_normal" })
   assert(hl.bg == colour, string.format("lualine_%s_normal is %s, not %s", section, tostring(hl.bg), tostring(colour)))
 end
+local darkX = vim.api.nvim_get_hl(0, { name = "lualine_x_normal" })
+assert(darkX.bg == nil, string.format("lualine_x_normal is %s, not transparent", tostring(darkX.bg)))
+assert(
+  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0x273e5c,
+  "the statusline is not the colour the section wears"
+)
 
 -- `z` is left out on purpose, so lualine falls back to `a` and the last
 -- section mirrors the mode at both ends of the statusline.
@@ -296,18 +301,23 @@ for mode, colour in pairs(lightModes) do
   assert(hl.bg == colour, string.format("lualine_a_%s is %s, not %s", mode, tostring(hl.bg), tostring(colour)))
 end
 
--- The sections of the light variant carry their own colours too, and none of
--- them is the green of the old status.
+-- The sections of the light variant carry their own colours too, except the
+-- normal `x`, which carries no background and wears `StatusLine`.
 local lightSections = {
   b = 0x273e5c,
   c = 0xe8ecf2,
-  x = 0xe0e4ea,
   y = 0xc9cdd3,
 }
 for section, colour in pairs(lightSections) do
   local hl = vim.api.nvim_get_hl(0, { name = "lualine_" .. section .. "_normal" })
   assert(hl.bg == colour, string.format("lualine_%s_normal is %s, not %s", section, tostring(hl.bg), tostring(colour)))
 end
+local lightX = vim.api.nvim_get_hl(0, { name = "lualine_x_normal" })
+assert(lightX.bg == nil, string.format("lualine_x_normal is %s, not transparent", tostring(lightX.bg)))
+assert(
+  vim.api.nvim_get_hl(0, { name = "StatusLine" }).bg == 0x3a5f8a,
+  "the light statusline is not the colour the section wears"
+)
 
 -- And `z` follows `a` in the light variant as well.
 for _, m in ipairs({ "NORMAL", "INSERT", "VISUAL" }) do
