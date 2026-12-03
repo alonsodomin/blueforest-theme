@@ -13,17 +13,19 @@
 -- loaded from. lualine finds it on its own: the `auto` theme looks the theme
 -- up by the name of the colourscheme, which is `blueforest-light` as well.
 --
--- Every section carries its own colour, so lualine's fallback from `x` to `c`
--- and from `y` to `b` never paints one with another's, and every mode carries
--- its own colour for the section of the mode. `z` is left out on purpose:
--- lualine falls back from `z` to `a`, so the last section mirrors the first
--- and the mode reaches both ends of the statusline.
+-- Every section but the normal `x` carries its own colour, so lualine's
+-- fallback from `x` to `c` and from `y` to `b` never paints one with another's,
+-- and every mode carries its own colour for the section of the mode. The
+-- normal `x` carries no background, so it wears the background of the line it
+-- is on: `StatusLine` in the statusline and `WinBar` in the winbar. `z` is left
+-- out on purpose: lualine falls back from `z` to `a`, so the last section
+-- mirrors the first and the mode reaches both ends of the statusline.
 return {
   normal = {
     a = { fg = "#141F2E", bg = "#FFCC33" },
     b = { fg = "#B3871F", bg = "#273E5C" },
     c = { fg = "#141F2E", bg = "#E8ECF2" },
-    x = { fg = "#141F2E", bg = "#E0E4EA" },
+    x = { fg = "#141F2E" },
     y = { fg = "#141F2E", bg = "#C9CDD3" },
   },
   insert = {
@@ -46,6 +48,6 @@ return {
     b = { fg = "#56697D", bg = "#E0E4EA" },
     c = { fg = "#56697D", bg = "#E0E4EA" },
     x = { fg = "#56697D", bg = "#E0E4EA" },
-    y = { fg = "#56697D", bg = "#C9CDD3" },
+    y = { fg = "#56697D", bg = "#E0E4EA" },
   },
 }
