@@ -473,12 +473,14 @@ local function plugins(palette, background)
     SnacksDashboardKey = { fg = palette.operator },
 
     -- Bufferline owns the layout colours of its tab bar: it derives every state
-    -- from Normal and applies the decorated groups with `default = true`, so a
-    -- definition here would silently drop the decorations of the selected tab
-    -- (`bold`/`italic`, the indicator's underline). Only the accents are themed:
-    -- the inactive states get the neutral foreground (bufferline would take
-    -- Comment), and their background mirrors bufferline's derivation
-    -- (`bg_inactive` and `bg_visible`), so a marker never repaints the tab.
+    -- from Normal and applies the decorated groups with `default = true`. The
+    -- selected tab is the exception: it is pinned to the window bar's
+    -- background, and the group is set without `default`, so bufferline's own
+    -- definition does not override it. The inactive states get the neutral
+    -- foreground (bufferline would take Comment), and their background mirrors
+    -- bufferline's derivation (`bg_inactive` and `bg_visible`), so a marker
+    -- never repaints the tab.
+    BufferLineBufferSelected = { fg = palette.fg, bg = palette.bg_light, bold = true, italic = true },
     BufferLineBackground = { fg = palette.fg, bg = bg_inactive },
     BufferLineBufferVisible = { fg = palette.fg, bg = bg_visible },
     BufferLineModified = { fg = palette.operator, bg = bg_inactive },
