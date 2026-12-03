@@ -719,6 +719,62 @@ local function plugins(palette, background)
     NavicIconsOperator = { fg = palette.operator },
     NavicIconsTypeParameter = { fg = palette.type },
     NavicIconsText = { fg = palette.fg },
+
+    -- avante.nvim, the AI assistant: the titles of its windows, the buttons of
+    -- its confirmations, the spinners and tasks of its state line, the prompt
+    -- input, the separators of its sidebar, the conflicts of its diff, and the
+    -- regions it marks for deletion. The plugin reads every group from the
+    -- colourscheme and skips the ones that are already set, so these win over
+    -- its own One Dark defaults.
+    AvanteTitle = { fg = palette.bg, bg = palette.accent },
+    AvanteReversedTitle = { fg = palette.accent, bg = palette.bg },
+    AvanteSubtitle = { fg = palette.bg, bg = palette.function_blue },
+    AvanteReversedSubtitle = { fg = palette.function_blue, bg = palette.bg },
+    AvanteThirdTitle = { fg = palette.fg, bg = palette.bg_sel },
+    AvanteReversedThirdTitle = { fg = palette.bg_sel, bg = palette.bg },
+
+    AvanteSuggestion = { link = "Comment" },
+    AvanteAnnotation = { link = "Comment" },
+    AvantePopupHint = { link = "NormalFloat" },
+    AvanteInlineHint = { link = "Keyword" },
+
+    AvanteToBeDeleted = { fg = palette.bg, bg = palette.number, strikethrough = true },
+    AvanteToBeDeletedWOStrikethrough = { fg = palette.bg, bg = palette.number },
+    AvanteConfirmTitle = { fg = palette.bg, bg = palette.number },
+
+    AvanteButtonDefault = { fg = palette.fg, bg = palette.bg_input },
+    AvanteButtonDefaultHover = { fg = palette.bg, bg = palette.accent_light },
+    AvanteButtonPrimary = { fg = palette.bg, bg = palette.accent },
+    AvanteButtonPrimaryHover = { fg = palette.bg, bg = palette.accent_light },
+    AvanteButtonDanger = { fg = palette.bg, bg = palette.number },
+    AvanteButtonDangerHover = { fg = palette.bg, bg = palette.diff_del },
+
+    AvantePromptInput = { fg = palette.fg, bg = palette.bg_input },
+    AvantePromptInputBorder = { link = "FloatBorder" },
+
+    AvanteSidebarWinSeparator = { fg = palette.bg_border, bg = palette.bg },
+    AvanteSidebarWinHorizontalSeparator = { fg = palette.bg_border, bg = palette.bg },
+    AvanteSidebarNormal = { link = "NormalFloat" },
+    AvanteCommentFg = { fg = palette.comment },
+    AvanteReversedNormal = { fg = palette.bg, bg = palette.fg },
+
+    AvanteStateSpinnerGenerating = { fg = palette.bg, bg = palette.operator },
+    AvanteStateSpinnerToolCalling = { fg = palette.bg, bg = palette.function_blue },
+    AvanteStateSpinnerFailed = { fg = palette.bg, bg = palette.number },
+    AvanteStateSpinnerSucceeded = { fg = palette.bg, bg = palette.string },
+    AvanteStateSpinnerSearching = { fg = palette.bg, bg = palette.type },
+    AvanteStateSpinnerThinking = { fg = palette.bg, bg = palette.type },
+    AvanteStateSpinnerCompacting = { fg = palette.bg, bg = palette.type },
+
+    AvanteTaskRunning = { fg = palette.operator, bg = palette.bg },
+    AvanteTaskCompleted = { fg = palette.string, bg = palette.bg },
+    AvanteTaskFailed = { fg = palette.number, bg = palette.bg },
+    AvanteThinking = { fg = palette.type, bg = palette.bg },
+
+    AvanteConflictCurrent = { fg = palette.bg, bg = palette.diff_del, bold = true },
+    AvanteConflictCurrentLabel = { fg = palette.bg, bg = palette.number },
+    AvanteConflictIncoming = { fg = palette.bg, bg = palette.bg_sel, bold = true },
+    AvanteConflictIncomingLabel = { fg = palette.bg, bg = palette.bg_hover },
   }
 end
 

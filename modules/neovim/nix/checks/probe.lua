@@ -115,10 +115,31 @@ local expected = {
   ["@string"] = { fg = 0x80ff80 },
   ["@variable"] = { fg = 0xfffab1 },
   ["@variable.parameter"] = { fg = 0xe7e7e7 },
+
+  -- The groups of avante.nvim, one per family: the titles, the links, the
+  -- prompt, the buttons, the spinners, the tasks, the conflicts and the
+  -- separators. The linked ones are asserted through the group they link to.
+  AvanteTitle = { fg = 0x141f2e, bg = 0x0099ff },
+  AvanteReversedTitle = { fg = 0x0099ff, bg = 0x141f2e },
+  AvanteSubtitle = { fg = 0x141f2e, bg = 0xa2cff5 },
+  AvanteThirdTitle = { fg = 0xd0d0d0, bg = 0x3a5f8a },
+  AvanteSuggestion = { fg = 0xa0ffa0 },
+  AvantePopupHint = { fg = 0xd0d0d0, bg = 0x141f2e },
+  AvantePromptInput = { fg = 0xd0d0d0, bg = 0x1c2d42 },
+  AvantePromptInputBorder = { fg = 0x91ccff, bg = 0x141f2e },
+  AvanteButtonPrimary = { fg = 0x141f2e, bg = 0x0099ff },
+  AvanteButtonDanger = { fg = 0x141f2e, bg = 0xff8080 },
+  AvanteStateSpinnerSucceeded = { fg = 0x141f2e, bg = 0x80ff80 },
+  AvanteTaskCompleted = { fg = 0x80ff80, bg = 0x141f2e },
+  AvanteConflictCurrent = { fg = 0x141f2e, bg = 0xdc322f },
+  AvanteConflictIncoming = { fg = 0x141f2e, bg = 0x3a5f8a },
+  AvanteSidebarWinSeparator = { fg = 0x333333, bg = 0x141f2e },
 }
 
 for group, colours in pairs(expected) do
-  local hl = vim.api.nvim_get_hl(0, { name = group })
+  -- `link = false` resolves the groups the theme defines as a link, so a linked
+  -- group is asserted through the colours it resolves to.
+  local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
   for what, colour in pairs(colours) do
     assert(hl[what] == colour, string.format("%s.%s is %s, not %s", group, what, tostring(hl[what]), tostring(colour)))
   end
@@ -262,10 +283,27 @@ local expectedLight = {
   ["@string"] = { fg = 0x1e5c1e },
   ["@variable"] = { fg = 0x333333 },
   ["@variable.parameter"] = { fg = 0x333333 },
+
+  -- The groups of avante.nvim in the light palette.
+  AvanteTitle = { fg = 0xe8ecf2, bg = 0x3a5f8a },
+  AvanteReversedTitle = { fg = 0x3a5f8a, bg = 0xe8ecf2 },
+  AvanteSubtitle = { fg = 0xe8ecf2, bg = 0x1b7a70 },
+  AvanteThirdTitle = { fg = 0x141f2e, bg = 0x3a5f8a },
+  AvanteSuggestion = { fg = 0x56697d },
+  AvantePopupHint = { fg = 0x141f2e, bg = 0xe8ecf2 },
+  AvantePromptInput = { fg = 0x141f2e, bg = 0xe0e4ea },
+  AvantePromptInputBorder = { fg = 0x1b7a70, bg = 0xe8ecf2 },
+  AvanteButtonPrimary = { fg = 0xe8ecf2, bg = 0x3a5f8a },
+  AvanteButtonDanger = { fg = 0xe8ecf2, bg = 0xb02a28 },
+  AvanteStateSpinnerSucceeded = { fg = 0xe8ecf2, bg = 0x1e5c1e },
+  AvanteTaskCompleted = { fg = 0x1e5c1e, bg = 0xe8ecf2 },
+  AvanteConflictCurrent = { fg = 0xe8ecf2, bg = 0xb02a28 },
+  AvanteConflictIncoming = { fg = 0xe8ecf2, bg = 0x3a5f8a },
+  AvanteSidebarWinSeparator = { fg = 0x7f8fa3, bg = 0xe8ecf2 },
 }
 
 for group, colours in pairs(expectedLight) do
-  local hl = vim.api.nvim_get_hl(0, { name = group })
+  local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
   for what, colour in pairs(colours) do
     assert(hl[what] == colour, string.format("%s.%s is %s, not %s", group, what, tostring(hl[what]), tostring(colour)))
   end

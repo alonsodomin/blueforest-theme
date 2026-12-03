@@ -37,6 +37,14 @@ directory half of its `path.dirname_first` entries. Upstream links it to
 colour it gives the text it de-emphasises, a step under the file name and
 still readable.
 
+It also describes the `Avante*` groups of
+[avante.nvim](https://github.com/avante-corp/avante.nvim), the AI assistant:
+the titles of its windows, the buttons of its confirmations, the spinners and
+tasks of its state line, the prompt input, the separators of its sidebar, the
+conflicts of its diff, and the regions it marks for deletion. The plugin reads
+its groups from the colourscheme and leaves the ones that are already set
+alone, so the theme paints them and the plugin does not override them.
+
 ## Install with Nix
 
 The theme comes as a module of nixvim, which is imported into the
