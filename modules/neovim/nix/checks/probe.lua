@@ -10,9 +10,11 @@
 
 local theme = assert(os.getenv("BLUEFOREST_THEME"), "the theme of the package is not set")
 local lualine = assert(os.getenv("BLUEFOREST_LUALINE"), "lualine is not set")
+local devicons = assert(os.getenv("BLUEFOREST_DEVICONS"), "nvim-web-devicons is not set")
 
 vim.opt.runtimepath:append(theme)
 vim.opt.runtimepath:append(lualine)
+vim.opt.runtimepath:append(devicons)
 
 -- Neovim reads a colourscheme from the `colors` directory of the
 -- runtimepath, and the name of the theme is the name of the file.
@@ -20,17 +22,34 @@ vim.cmd.colorscheme("blueforest")
 assert(vim.g.colors_name == "blueforest", "the colourscheme did not set its name")
 
 -- bufferline derives the backgrounds of its states from Normal, and the theme
--- mirrors that derivation. Set it up so the derived groups are checked too.
+-- mirrors that derivation. Set it up so the derived groups are checked too. The
+-- indicator is the underline one, so the check proves that the theme keeps the
+-- decoration the user chose instead of hardcoding it.
 local bufferline = assert(os.getenv("BLUEFOREST_BUFFERLINE"), "bufferline is not set")
 vim.opt.runtimepath:append(bufferline)
 require("bufferline").setup({
-  options = { separator_style = "slope", diagnostics = "nvim_lsp" },
+  options = { separator_style = "slope", diagnostics = "nvim_lsp", indicator = { style = "underline" } },
 })
+
+-- The theme pins the background of the selected groups after bufferline has
+-- derived them, so let the scheduled pinning run before the tab bar is rendered
+-- and the icon groups are created.
+vim.wait(0)
+
+-- The icon of a buffer is painted by a group bufferline builds from its own
+-- `buffer_selected` table, so the theme pins it by name. Render the tab bar
+-- once, so the icon group is created the way bufferline creates it and the
+-- pinning is proved to hold.
+require("nvim-web-devicons")
+vim.cmd("edit " .. vim.fn.tempname() .. ".lua")
+nvim_bufferline()
 
 -- The themed markers and bodies mirror the backgrounds bufferline derives from
 -- Normal, so neither can drift: derive for the mode that is loaded and compare
--- with what the theme set.
-local function assert_bufferline_backgrounds()
+-- with what the theme set. The selected tab is the exception: the theme pins
+-- its background to the window bar's, and keeps every decoration bufferline
+-- derived, so the two are compared apart.
+local function assert_bufferline_backgrounds(bg_light)
   local derived = require("bufferline.config").update_highlights().highlights
   for _, level in ipairs({ "Error", "Warning", "Info", "Hint" }) do
     for _, form in ipairs({ "", "Visible" }) do
@@ -43,6 +62,44 @@ local function assert_bufferline_backgrounds()
         local got = vim.api.nvim_get_hl(0, { name = group }).bg
         assert(got == body, string.format("%s.bg is %s, not the body %s", group, tostring(got), tostring(body)))
       end
+    end
+  end
+
+  local selected = {
+    BufferLineBufferSelected = "buffer_selected",
+    BufferLineNumbersSelected = "numbers_selected",
+    BufferLineDiagnosticSelected = "diagnostic_selected",
+    BufferLineCloseButtonSelected = "close_button_selected",
+    BufferLineModifiedSelected = "modified_selected",
+    BufferLineDuplicateSelected = "duplicate_selected",
+    BufferLinePickSelected = "pick_selected",
+    BufferLineErrorSelected = "error_selected",
+    BufferLineErrorDiagnosticSelected = "error_diagnostic_selected",
+    BufferLineWarningSelected = "warning_selected",
+    BufferLineWarningDiagnosticSelected = "warning_diagnostic_selected",
+    BufferLineInfoSelected = "info_selected",
+    BufferLineInfoDiagnosticSelected = "info_diagnostic_selected",
+    BufferLineHintSelected = "hint_selected",
+    BufferLineHintDiagnosticSelected = "hint_diagnostic_selected",
+    BufferLineSeparatorSelected = "separator_selected",
+    BufferLineTabSeparatorSelected = "tab_separator_selected",
+    BufferLineTabSelected = "tab_selected",
+    BufferLineIndicatorSelected = "indicator_selected",
+  }
+  local function check(group, attr, got, want)
+    assert(got == want, string.format("%s.%s is %s, not %s", group, attr, tostring(got), tostring(want)))
+  end
+
+  for group, key in pairs(selected) do
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    local want = derived[key]
+    check(group, "bg", hl.bg, bg_light)
+    for _, attr in ipairs({ "fg", "sp" }) do
+      local colour = want[attr] and tonumber(want[attr]:sub(2), 16) or nil
+      check(group, attr, hl[attr], colour)
+    end
+    for _, attr in ipairs({ "underline", "bold", "italic" }) do
+      check(group, attr, hl[attr] or false, want[attr] or false)
     end
   end
 end
@@ -95,10 +152,9 @@ local expected = {
   BufferLineHintDiagnostic = { fg = 0x91ccff, bg = 0x0f1722 },
   BufferLineHintDiagnosticVisible = { fg = 0x91ccff, bg = 0x121c2a },
 
-  -- The selected tab wears the window bar's background, and the inactive
-  -- states wear the neutral foreground, not Comment, on the body bufferline
-  -- derives for them.
-  BufferLineBufferSelected = { fg = 0xd0d0d0, bg = 0x1b2b40 },
+  -- The inactive states wear the neutral foreground, not Comment, on the body
+  -- bufferline derives for them. The selected tab is asserted apart, by the
+  -- bufferline check below.
   BufferLineBackground = { fg = 0xd0d0d0, bg = 0x0f1722 },
   BufferLineBufferVisible = { fg = 0xd0d0d0, bg = 0x121c2a },
   BufferLineCloseButtonVisible = { fg = 0xd0d0d0, bg = 0x121c2a },
@@ -147,6 +203,17 @@ for group, colours in pairs(expected) do
   end
 end
 
+-- The icon of the selected tab wears the window bar's background too, and
+-- keeps the decoration bufferline derived for it, though bufferline builds its
+-- group from its own table.
+local selected_icon = vim.api.nvim_get_hl(0, { name = "BufferLineDevIconLuaSelected", link = false })
+assert(
+  selected_icon.bg == 0x1b2b40,
+  string.format("the selected icon's background is %s, not the window bar's", tostring(selected_icon.bg))
+)
+assert(selected_icon.sp == 0xd0d0d0, string.format("the selected icon's underline is %s", tostring(selected_icon.sp)))
+assert(selected_icon.underline == true, "the selected icon does not carry the underline")
+
 -- fzf-lua paints the directory half of its `path.dirname_first` entries with
 -- `FzfLuaDirPart`, which upstream links to `Comment` to push it back; the theme
 -- keeps the intent without the green, so the resolved colour is the one it
@@ -154,7 +221,7 @@ end
 local fzf_dir_part = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
 assert(fzf_dir_part.fg == 0x3a5f8a, "fzf-lua's directory part is not the de-emphasised colour")
 
-assert_bufferline_backgrounds()
+assert_bufferline_backgrounds(0x1b2b40)
 
 -- lualine reads its theme from the `lua/lualine/themes` directory of the
 -- runtimepath.
@@ -224,6 +291,11 @@ vim.cmd.colorscheme("blueforest-light")
 assert(vim.g.colors_name == "blueforest-light", "the light colourscheme did not set its name")
 assert(vim.o.background == "light", "the light colourscheme did not set the mode of the editor")
 
+-- The tab bar is rendered again, so the icon group is re-created for the light
+-- palette the way bufferline creates it.
+vim.wait(0)
+nvim_bufferline()
+
 -- And its colours are the ones of the light palette of the repository.
 local expectedLight = {
   Normal = { fg = 0x141f2e, bg = 0xe8ecf2 },
@@ -268,10 +340,9 @@ local expectedLight = {
   BufferLineHintDiagnostic = { fg = 0x1b7a70, bg = 0xcccfd4 },
   BufferLineHintDiagnosticVisible = { fg = 0x1b7a70, bg = 0xd5d9de },
 
-  -- The selected tab wears the window bar's background, and the inactive
-  -- states in the light palette over the bodies bufferline derives for a
-  -- bright Normal.
-  BufferLineBufferSelected = { fg = 0x141f2e, bg = 0xe8ecf2 },
+  -- The inactive states in the light palette over the bodies bufferline
+  -- derives for a bright Normal. The selected tab is asserted apart, by the
+  -- bufferline check below.
   BufferLineBackground = { fg = 0x141f2e, bg = 0xcccfd4 },
   BufferLineBufferVisible = { fg = 0x141f2e, bg = 0xd5d9de },
   BufferLineCloseButtonVisible = { fg = 0x141f2e, bg = 0xd5d9de },
@@ -313,10 +384,23 @@ for group, colours in pairs(expectedLight) do
   end
 end
 
+-- The icon of the selected tab wears the window bar's background too, and
+-- keeps the decoration bufferline derived for it, in the light palette.
+local selected_icon_light = vim.api.nvim_get_hl(0, { name = "BufferLineDevIconLuaSelected", link = false })
+assert(
+  selected_icon_light.bg == 0xe8ecf2,
+  string.format("the light selected icon's background is %s, not the window bar's", tostring(selected_icon_light.bg))
+)
+assert(
+  selected_icon_light.sp == 0x141f2e,
+  string.format("the light selected icon's underline is %s", tostring(selected_icon_light.sp))
+)
+assert(selected_icon_light.underline == true, "the light selected icon does not carry the underline")
+
 local fzf_dir_part_light = vim.api.nvim_get_hl(0, { name = "FzfLuaDirPart", link = false })
 assert(fzf_dir_part_light.fg == 0x3a5f8a, "the light fzf-lua directory part is not the de-emphasised colour")
 
-assert_bufferline_backgrounds()
+assert_bufferline_backgrounds(0xe8ecf2)
 
 -- And lualine reads the light variant of its own theme as well.
 local lualineLight = loader.load_theme("blueforest-light")

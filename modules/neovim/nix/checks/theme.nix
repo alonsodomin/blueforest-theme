@@ -10,6 +10,8 @@
   lualine,
   # The plugin of bufferline, whose layout colours are checked too.
   bufferline,
+  # The plugin of nvim-web-devicons, whose icon groups are checked too.
+  devicons,
   # The files of the repository the package carries.
   sources,
 }:
@@ -24,6 +26,7 @@ pkgs.runCommand "blueforest-neovim-theme-check"
     BLUEFOREST_THEME = theme.outPath;
     BLUEFOREST_LUALINE = lualine.outPath;
     BLUEFOREST_BUFFERLINE = bufferline.outPath;
+    BLUEFOREST_DEVICONS = devicons.outPath;
   }
   ''
     # The files of the package are the files of the repository.
@@ -43,7 +46,7 @@ pkgs.runCommand "blueforest-neovim-theme-check"
     luacheck --std luajit --globals vim --no-color --no-cache ${sources.lualine}
     luacheck --std luajit --globals vim --no-color --no-cache ${sources.colorschemeLight}
     luacheck --std luajit --globals vim --no-color --no-cache ${sources.lualineLight}
-    luacheck --std luajit --globals vim --no-color --no-cache ${./probe.lua}
+    luacheck --std luajit --globals vim --globals nvim_bufferline --no-color --no-cache ${./probe.lua}
 
     # And Neovim reads the theme, and lualine reads its own.
     export HOME=$TMPDIR
