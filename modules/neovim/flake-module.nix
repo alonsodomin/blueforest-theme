@@ -94,6 +94,7 @@ in
             ;
           bufferline = pkgs.vimPlugins.bufferline-nvim;
           lualine = pkgs.vimPlugins.lualine-nvim;
+          devicons = pkgs.vimPlugins.nvim-web-devicons;
         };
       }
       // (

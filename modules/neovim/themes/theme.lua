@@ -474,13 +474,12 @@ local function plugins(palette, background)
 
     -- Bufferline owns the layout colours of its tab bar: it derives every state
     -- from Normal and applies the decorated groups with `default = true`. The
-    -- selected tab is the exception: it is pinned to the window bar's
-    -- background, and the group is set without `default`, so bufferline's own
-    -- definition does not override it. The inactive states get the neutral
-    -- foreground (bufferline would take Comment), and their background mirrors
-    -- bufferline's derivation (`bg_inactive` and `bg_visible`), so a marker
-    -- never repaints the tab.
-    BufferLineBufferSelected = { fg = palette.fg, bg = palette.bg_light, bold = true, italic = true },
+    -- selected tab is the exception: the theme pins its background to the window
+    -- bar's, and only its background (see `M.setup`), so every decoration the
+    -- user chose (bold/italic, the indicator's underline) is left to bufferline.
+    -- The inactive states get the neutral foreground (bufferline would take
+    -- Comment), and their background mirrors bufferline's derivation
+    -- (`bg_inactive` and `bg_visible`), so a marker never repaints the tab.
     BufferLineBackground = { fg = palette.fg, bg = bg_inactive },
     BufferLineBufferVisible = { fg = palette.fg, bg = bg_visible },
     BufferLineModified = { fg = palette.operator, bg = bg_inactive },
@@ -491,7 +490,6 @@ local function plugins(palette, background)
     BufferLineNumbersVisible = { fg = palette.fg, bg = bg_visible },
     BufferLineDuplicate = { fg = palette.bg_sel, bg = bg_inactive },
     BufferLineDuplicateVisible = { fg = palette.bg_sel, bg = bg_visible },
-    BufferLineIndicatorSelected = { fg = palette.accent, bg = palette.bg },
     BufferLineError = { fg = palette.number, bg = bg_inactive },
     BufferLineErrorVisible = { fg = palette.number, bg = bg_visible },
     BufferLineErrorDiagnostic = { fg = palette.number, bg = bg_inactive },
@@ -808,6 +806,88 @@ function M.setup(spec)
       vim.api.nvim_set_hl(0, group, hl)
     end
   end
+
+  -- bufferline derives the selected state from Normal and applies it with
+  -- `default = true`, so the theme overrides only the background of the
+  -- selected groups: the group bufferline has set is read and re-set with the
+  -- background replaced and the decorations bufferline derived for the user's
+  -- configuration (bold/italic, the indicator's underline) kept. The icon of a
+  -- buffer is painted by a group bufferline builds from its own
+  -- `buffer_selected` table, so that table is pinned too, and the icon follows
+  -- it.
+  local function pin_selected_background()
+    local bufferline = package.loaded["bufferline.config"]
+    local config = bufferline and bufferline.get and bufferline.get()
+    local highlights = config and config.highlights
+
+    local selected = {
+      { "BufferLineBufferSelected", "buffer_selected" },
+      { "BufferLineNumbersSelected", "numbers_selected" },
+      { "BufferLineDiagnosticSelected", "diagnostic_selected" },
+      { "BufferLineCloseButtonSelected", "close_button_selected" },
+      { "BufferLineModifiedSelected", "modified_selected" },
+      { "BufferLineDuplicateSelected", "duplicate_selected" },
+      { "BufferLinePickSelected", "pick_selected" },
+      { "BufferLineErrorSelected", "error_selected" },
+      { "BufferLineErrorDiagnosticSelected", "error_diagnostic_selected" },
+      { "BufferLineWarningSelected", "warning_selected" },
+      { "BufferLineWarningDiagnosticSelected", "warning_diagnostic_selected" },
+      { "BufferLineInfoSelected", "info_selected" },
+      { "BufferLineInfoDiagnosticSelected", "info_diagnostic_selected" },
+      { "BufferLineHintSelected", "hint_selected" },
+      { "BufferLineHintDiagnosticSelected", "hint_diagnostic_selected" },
+      { "BufferLineSeparatorSelected", "separator_selected" },
+      { "BufferLineTabSeparatorSelected", "tab_separator_selected" },
+      { "BufferLineTabSelected", "tab_selected" },
+      { "BufferLineIndicatorSelected", "indicator_selected" },
+    }
+
+    for _, item in ipairs(selected) do
+      local group, key = item[1], item[2]
+      local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+      if next(hl) then
+        local want = highlights and highlights[key]
+        if want then
+          hl.fg = want.fg
+          hl.sp = want.sp
+          hl.bold = want.bold
+          hl.italic = want.italic
+          hl.underline = want.underline
+        end
+        hl.bg = spec.palette.bg_light
+        hl.default = false
+        vim.api.nvim_set_hl(0, group, hl)
+      end
+    end
+
+    local parent = highlights and highlights.buffer_selected
+    if parent then
+      parent.bg = spec.palette.bg_light
+    end
+
+    -- An icon group bufferline has already created is re-set the way bufferline
+    -- builds it, so a runtime switch of the colourscheme does not leave it on
+    -- the previous palette.
+    local ok, devicons = pcall(require, "nvim-web-devicons")
+    if ok and devicons.get_icons and parent then
+      for _, icon in pairs(devicons.get_icons()) do
+        local group = "BufferLineDevIcon" .. icon.name .. "Selected"
+        local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+        if next(hl) then
+          hl.bg = spec.palette.bg_light
+          hl.sp = parent.sp
+          hl.underline = parent.underline
+          hl.default = false
+          vim.api.nvim_set_hl(0, group, hl)
+        end
+      end
+    end
+  end
+
+  pin_selected_background()
+  vim.schedule(pin_selected_background)
+  local augroup = vim.api.nvim_create_augroup("blueforest-bufferline", { clear = true })
+  vim.api.nvim_create_autocmd("ColorScheme", { group = augroup, callback = pin_selected_background })
 end
 
 return M
